@@ -167,6 +167,7 @@ function gozDoku(t, renk) { const k = t + renk; if (GT[k]) return GT[k]; const c
 // ---- kurulum ----
 const DERI = { kurk: ['kurk', 2.2, .9, .95], pul: ['pul', 1.5, 1.5, .5], tuy: ['kurk', 2, .8, .85], zirh: ['zirh', 1.5, 1.2, .45], kemik: ['kemik', 1.7, 1.1, .6], altin: ['altin', 2.2, 1.2, .3], tas: ['tas', 1.15, 1.8, .62], cilt: ['cilt', 1.7, 1.5, .42] };
 function kur(b, kal = 1) {
+  b = V.gorunus(b);
   const G = new T.Group(), an = [], r = rng(b.id), n2 = cl((b.nesil - 1) / 6), W = govde(b), S = [], { R } = W, by = k => b.boy[k] || 1, p = b.p, yn = [1, -1]; kuyruk(b, W, S);
   const P1 = PAL[b.renk[0]].map((h, i) => R_(h).multiplyScalar(i === 3 ? 1 : .78)), P2 = PAL[b.renk[1]].map(R_), ana = P1[0], koyu = P1[1], acik = P1[2], kor = P2[3].clone(), vur = b.renk[0] === b.renk[1] ? ana.clone().lerp(koyu, .55) : P2[0].clone(), kemik = R_('#b7a488'), koyuK = R_('#2a211d'), altin = R_('#b98a3a'), et = R_('#7a2422');
   if (b.ton) [ana, vur, acik].forEach(q => q.offsetHSL(b.ton[0], 0, b.ton[1] * q.getHSL({}).l * 2));
