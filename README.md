@@ -13,7 +13,10 @@ Telefonda oynanan, dikey ekranlı, açık dünyalı bir topaç dövüş oyunu. Y
 - `js/savas.js`: arena, topaçlar, dokunmatik kumanda, sesler
 - `js/sahne.js`: 3B çizici, canavar vitrini, küçük resimler
 - `js/doku.js`: dokular ve malzemeler
+- `js/sinema.js`: fotoğraf dokuları, sis ve film kamerası etkileri
+- `js/insan.js`: insan karakterler, yürüyüş, pelerin
+- `js/foto.js`, `js/kisiler.js`: gömülü fotoğraflar ve insan modelleri. `araclar/doku.py` ile `araclar/kisi.py` üretir, kaynakları [LISANSLAR.md](LISANSLAR.md) dosyasında
 - `js/canavar.js`: canavarların 3B modelleri
 - `arastirma.md`: Beyblade serisi ve oyunları üzerine araştırma
 
-Testler: `node test/genetik.js` ve `node test/dovus.js 1` (1-5), soy dengesi için `node test/denge.js`. Tarayıcı testleri: `node test/oyna.js KLASÖR mac|fuz|kitap`, `node test/dunya.js KLASÖR gez|gorev|atolye|yol|gecit` ve `node test/cek.js KLASÖR k,0,4`. Bunlar için three.js r128 dosyası `test/three.min.js` olarak indirilmeli (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js).
+Testler: `node test/genetik.js` ve `node test/dovus.js 1` (1-5), soy dengesi için `node test/denge.js`. Tarayıcı testleri: `node test/oyna.js KLASÖR mac|fuz|kitap`, `node test/dunya.js KLASÖR gez|gorev|atolye|yol|gecit` ve `node test/cek.js KLASÖR k,0,4`. Görüntü kareleri: `test/gez.sh` ve `test/film.sh`. Bunlar için three.js r128 dosyası `test/three.min.js` olarak indirilmeli (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js).
