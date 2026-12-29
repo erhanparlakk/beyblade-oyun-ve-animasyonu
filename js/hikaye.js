@@ -2,15 +2,25 @@
 (function (g) {
 // x doğu, z güney. y: şehrin yüksekliği, sv: çevresindeki yol düşmanlarının seviyesi
 const SEHIR = [
-  { ad: 'Dişlihan',       x: 0,    z: 250,  y: 6,  sv: 1, r: [0],        arena: 'Çırak Meydanı',   ac: 'Safiye Usta\'nın ocağı burada.' },
-  { ad: 'Uçurtma Burnu',  x: -225, z: 130,  y: 5,  sv: 2, r: [1, 4],     arena: 'Rüzgâr Çanağı',   ac: 'Değirmenleri denizden döner.' },
-  { ad: 'Sazlık',         x: 215,  z: 150,  y: 2.4, sv: 3, r: [3],       arena: 'Göl Çanağı',      ac: 'Yarısı kara, yarısı su.' },
-  { ad: 'Kızıl Vadi',     x: 232,  z: -80,  y: 13, sv: 4, r: [2, 5],     arena: 'Taşocağı Arenası', ac: 'Gök demiri bu kayalardan çıkar.' },
-  { ad: 'Bakır Kule',     x: 5,    z: 15,   y: 10, sv: 5, r: [7],        arena: 'Kule Arenası',    ac: 'Diyarın ortası. Kuleden Girdap görünür.' },
-  { ad: 'Kırağı Geçidi',  x: -215, z: -115, y: 25, sv: 6, r: [6],        arena: 'Buz Çanağı',      ac: 'Kar burada yazın da durur.' },
-  { ad: 'Sessiz Çember',  x: 0,    z: -240, y: 17, sv: 7, r: [8, 9, 10], arena: 'Çember',          ac: 'Kimse yüksek sesle konuşmaz.' }
+  { ad: 'Dişlihan',       x: 0,    z: 400,  y: 6,  sv: 1, r: [0],        arena: 'Çırak Meydanı',   ac: 'Safiye Usta\'nın ocağı burada.' },
+  { ad: 'Uçurtma Burnu',  x: -360, z: 208,  y: 5,  sv: 2, r: [1, 4],     arena: 'Rüzgâr Çanağı',   ac: 'Değirmenleri denizden döner.' },
+  { ad: 'Sazlık',         x: 344,  z: 240,  y: 2.4, sv: 3, r: [3],       arena: 'Göl Çanağı',      ac: 'Yarısı kara, yarısı su.' },
+  { ad: 'Kızıl Vadi',     x: 371,  z: -128,  y: 13, sv: 4, r: [2, 5],     arena: 'Taşocağı Arenası', ac: 'Gök demiri bu kayalardan çıkar.' },
+  { ad: 'Bakır Kule',     x: 8,    z: 24,   y: 10, sv: 5, r: [7],        arena: 'Kule Arenası',    ac: 'Diyarın ortası. Kuleden Girdap görünür.' },
+  { ad: 'Kırağı Geçidi',  x: -344, z: -184, y: 25, sv: 6, r: [6],        arena: 'Buz Çanağı',      ac: 'Kar burada yazın da durur.' },
+  { ad: 'Sessiz Çember',  x: 0,    z: -384, y: 17, sv: 7, r: [8, 9, 10], arena: 'Çember',          ac: 'Kimse yüksek sesle konuşmaz.' }
 ];
-const YOL = [[0, 4], [0, 1], [0, 2], [1, 4], [2, 4], [2, 3], [3, 4], [4, 5], [1, 5], [5, 6], [3, 6]];
+// Paslı Taç çetesinin ocakları. sv: çete adamlarının düzeyi, r: üyenin rengi
+const KAMP = [
+  { ad: 'Cıva Ocağı',      x: -212, z: 10,   y: 9,  sv: 2.6, renk: '#23d5ff' },
+  { ad: 'Kantar Ocağı',    x: 212,  z: 46,   y: 8,  sv: 3.6, renk: '#ff9a1a' },
+  { ad: 'Dikiş Ocağı',     x: 142,  z: -164, y: 13, sv: 4.6, renk: '#7dff5a' },
+  { ad: 'İkizler Ocağı',   x: -132, z: -190, y: 19, sv: 5.8, renk: '#c06bff' },
+  { ad: 'Taç Kalesi',      x: 456,  z: 60,   y: 24, sv: 7,   renk: '#ff2d6a', kale: 1 }
+];
+// Yolların uçları NOKTA listesine göre: 0-6 şehir, 7-11 ocak
+const NOKTA = [...SEHIR, ...KAMP], GZ = -462;
+const YOL = [[0, 4], [0, 1], [0, 2], [1, 4], [2, 4], [2, 3], [3, 4], [4, 5], [1, 5], [5, 6], [3, 6], [1, 7], [7, 4], [2, 8], [8, 4], [3, 9], [9, 6], [5, 10], [10, 6], [2, 11], [3, 11]];
 // k: kişi adı, s: şehir, boş: görev yokken söylediği, renk: pelerin
 const KISI = {
   safiye: { ad: 'Safiye Usta', s: 0, renk: '#7b3b28', bos: 'Demir acele sevmez. Sen de sevme.' },
@@ -134,6 +144,6 @@ const GOREV = [
         [U, 'Bekleriz. Fikrini değiştirirsen Girdap yerinde.']], odul: { akce: 2500, toz: 120, parca: 'durgun' }, son: 'b' }] }
 ];
 { let b = ''; GOREV.forEach(q => { if (q.b) b = q.b; q.bol = b; if (q.t === 'konus') q.s = KISI[q.k].s; if (q.t === 'yen') q.s = SEHIR.findIndex(s => s.r.includes(q.r)); }); }
-g.Hikaye = { SEHIR, YOL, KISI, GOREV };
+g.Hikaye = { SEHIR, KAMP, NOKTA, GZ, YOL, KISI, GOREV };
 if (typeof module !== 'undefined') module.exports = g.Hikaye;
 })(typeof window !== 'undefined' ? window : globalThis);

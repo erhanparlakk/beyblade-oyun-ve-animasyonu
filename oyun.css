@@ -127,3 +127,4 @@ button:active{background:#2a3246;transform:scale(.98)}button:focus-visible{outli
 /* açık dünya */
 #gKart{border-color:#22d3ff66}#gKart b{color:var(--mavi)}#mini{border-color:var(--mavi);box-shadow:0 0 14px #22d3ff66}#bildir{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif}#konus{border-top-color:var(--mavi)}#kAd{color:var(--mavi)}#kart{border:0;border-top:3px solid var(--kan);border-radius:0}.karsi b{color:#fff}
 @media(max-height:680px){h1{font-size:44px}h2{font-size:29px}}
+.par.uye{display:grid;grid-template-columns:74px 1fr;gap:11px;align-items:center;border-color:#ff2d6a66;background:linear-gradient(100deg,#ff2d6a2b,#121624 62%)}.uye img{width:74px;height:74px;object-fit:cover;background:#0a0c13;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%)}

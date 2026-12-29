@@ -10,6 +10,8 @@ function kurSim(b1, b2, r = Math.random) {
   const a = topac(b1, 0, 6.2, true), c = topac(b2, 0, -5, false), s = { a, c, L: [a, c], t: 0, olay: [], bitti: null, r }; hazirla(a, c); hazirla(c, a); return s; }
 // Meydan savaşı: üç ve üstü topaç aynı çanakta. Herkes en yakındakiyle uğraşır, son dönen kazanır.
 function kurMeydan(B, r = Math.random) { const L = B.map((b, i) => { const a = i / B.length * 6.2832; return topac(b, Math.sin(a) * 6.2, Math.cos(a) * 6.2, !i); }), s = { a: L[0], c: L[1], L, meydan: 1, t: 0, olay: [], bitti: null, r }; L.forEach(p => { const D = L.filter(o => o !== p), n = D.length, st = [0, 1, 2, 3].map(i => D.reduce((q, o) => q + o.b.st[i], 0) / n); hazirla(p, { b: { ...D[0].b, st, ex: [] } }); }); return s; }
+// Takım savaşı: iki takım aynı çanakta. A[0] oyuncu. Arkadaşlar birbirine hasar vermez, takımı biten kaybeder.
+function kurTakim(A, C, r = Math.random) { const yer = [0, 3.7, -3.7, 6], L = [...A.map((b, i) => topac(b, yer[i], i ? 5.2 : 6.2, !i)), ...C.map((b, i) => topac(b, (i - (C.length - 1) / 2) * 3.8, -4.6 - (i % 2) * .8, false))]; L.forEach((p, i) => { p.tkm = i < A.length ? 0 : 1; }); const s = { a: L[0], c: L[A.length], L, meydan: 1, takim: 1, t: 0, olay: [], bitti: null, r }; L.forEach(p => { const D = L.filter(o => o.tkm !== p.tkm), n = D.length, st = [0, 1, 2, 3].map(i => D.reduce((q, o) => q + o.b.st[i], 0) / n); hazirla(p, { b: { ...D[0].b, st, ex: [] } }); }); return s; }
 // Hedef talimi: tek topaç, çanakta dolaşan hedefler, süre tutulur.
 function kurHedef(b, r = Math.random, sure = 60) { const a = topac(b, 0, 6.2, true), s = { a, c: null, L: [a], hedef: [], vurulan: 0, sure, t: 0, olay: [], bitti: null, r }; hazirla(a, { b: { ...b, ex: [] } }); for (let i = 0; i < 4; i++) hedefKoy(s, i); return s; }
 function hedefKoy(s, i) { const ray = i % 2 === 0; s.hedef[i] = { i, ray, a: s.r() * 6.28, R: ray ? 8.3 : 1.5 + s.r() * 5, v: (ray ? .45 : .8) * (s.r() < .5 ? -1 : 1) * (1 + s.vurulan * .02), x: 0, z: 0, dog: s.t }; }
@@ -25,6 +27,8 @@ function hazirla(p, o) { const P = p.b.st, O = o.b.st, oz = k => p.b.ex.includes
 function firlat(p, q, aci, yatik) { p.spin = (72 + 28 * q) * (yatik ? .92 : 1); const h = (5 + 8 * q) * (yatik ? 1.3 : 1); if (yatik) p.hz = Math.min(100, p.hz + 18); if (aci !== undefined) { const l = hyp(p.x, p.z) || 1, nx = -p.x / l, nz = -p.z / l, c = Math.cos(aci), d = Math.sin(aci); p.vx = (nx * c - nz * d) * h * 1.17; p.vz = (nz * c + nx * d) * h * 1.17; return; } p.vz = (p.z > 0 ? -1 : 1) * h * .6; p.vx = (p.z > 0 ? 1 : -1) * h; }
 function hasar(s, p, o, n, sp) { // p -> o
   let k = n * p.vur * p.kir * o.kor * tipCarp(s, p, o, n) * (p.et.dag ? 1.6 : 1) * (p.tir && o.spin < 35 ? 1.25 : 1) * (p.et.hortum ? 1.9 : 1) * (p.b.mu.includes('damar') && p.spin < 30 ? 1.25 : 1), d = sp * p.vur;
+  // iki takım arkadaşı aynı topaca art arda vurursa ikinci vuruş güçlenir
+  if (s.takim && n > 1.2) { const q = o.sonV; if (q && q.p !== p && s.t - q.t < 1.3) { k *= 1.3; d *= 1.2; if (s.t - (s.birT ?? -9) > 1.5) { s.birT = s.t; s.olay.push({ t: 'birlik', p, o, x: o.x, z: o.z }); } } o.sonV = { p, t: s.t }; }
   if (o.giris.siper && o.en > 0) { k *= .32; d *= .4; if (o.b.mu.includes('diken')) p.kilit -= n * .3; }
   if (o.kalkan > 0) { k *= .52; d *= .6; }
   if (o.b.mu.includes('kristal')) p.kilit -= k * .15;
@@ -62,9 +66,9 @@ function atil(s, p) { if (p.en < p.atilE || p.atilCd > 0 || p.giris.siper) retur
 const cep = p => { const a = Math.abs(Math.atan2(p.x, -p.z)); return a < UC ? 3 : a > DIS0 && a < DIS1 ? 2 : 0; };
 function bitir(s, k, tur, puan, o) { if (!s.bitti) { s.bitti = { k, tur, puan }; s.olay.push({ t: 'bitis', p: o || (k === s.a ? s.c : s.a) || k, tur }); } }
 // Topaç oyundan çıkar. İkilide tur biter; meydanda yalnız o eksilir.
-function dus(s, o, p, tur, puan) { if (o.cik) return; if (tur === 'kirik' || tur === 'kilit') o.kirildi = 1; if (tur === 'omur') o.durdu = 1; if (!s.meydan) return bitir(s, p, tur, puan, o); if (s.bitti) return; o.cik = 1; o.cikT = s.t; const K = s.L.filter(q => !q.cik); s.olay.push({ t: 'cikti', p: o, tur, k: K.length }); if (o === s.a || K.length < 2) bitir(s, o === s.a ? p : K[0], tur, 4, o); }
+function dus(s, o, p, tur, puan) { if (o.cik) return; if (tur === 'kirik' || tur === 'kilit') o.kirildi = 1; if (tur === 'omur') o.durdu = 1; if (!s.meydan) return bitir(s, p, tur, puan, o); if (s.bitti) return; o.cik = 1; o.cikT = s.t; const K = s.L.filter(q => !q.cik); s.olay.push({ t: 'cikti', p: o, tur, k: K.length }); if (s.takim) { if (!K.some(q => q.tkm === o.tkm)) bitir(s, o.tkm ? s.a : K[0] || s.c, tur, 4, o); return; } if (o === s.a || K.length < 2) bitir(s, o === s.a ? p : K[0], tur, 4, o); }
 const BOS = { x: 0, z: -99, vx: 0, vz: 0, spin: 100, kilit: 100, et: {}, giris: {}, kor: 1, m: 1, ruh: 0, b: { mu: [], ex: [] } };
-const rakibi = (s, p) => { if (s.L.length === 2) return p === s.a ? s.c : s.a; let e = null, ed = 1e9; for (const q of s.L) if (q !== p && !q.cik) { const d = hyp(q.x - p.x, q.z - p.z) + (p.son2 === q ? -1.5 : 0); if (d < ed) { ed = d; e = q; } } return p.son2 = e || BOS; };
+const rakibi = (s, p) => { if (s.L.length === 2) return p === s.a ? s.c : s.a; let e = null, ed = 1e9; for (const q of s.L) if (q !== p && !q.cik && !(s.takim && q.tkm === p.tkm)) { const d = hyp(q.x - p.x, q.z - p.z) + (p.son2 === q ? -1.5 : 0); if (d < ed) { ed = d; e = q; } } return p.son2 = e || BOS; };
 function adim(s, dt) {
   s.t += dt;
   if (s.hedef) { s.a.spin = 100; for (const h of s.hedef) { h.a += h.v * dt; h.x = Math.sin(h.a) * h.R; h.z = -Math.cos(h.a) * h.R; if (s.t - h.dog > .25 && hyp(h.x - s.a.x, h.z - s.a.z) < 1.55 && hyp(s.a.vx, s.a.vz) > 6) { s.vurulan++; ray(s.a, 8); s.olay.push({ t: 'hedef', p: s.a, x: h.x, z: h.z }); hedefKoy(s, h.i); } } if (s.t >= s.sure && !s.bitti) bitir(s, s.a, 'sure', 0); }
@@ -101,6 +105,7 @@ function adim(s, dt) {
 function carp(s, a, c) {
   const dx = c.x - a.x, dz = c.z - a.z, d = hyp(dx, dz) || .01;
   if (d < RC && !s.bitti) { const nx = dx / d, nz = dz / d, va = a.vx * nx + a.vz * nz, vc = -(c.vx * nx + c.vz * nz), vn = va + vc;
+    if (s.takim && a.tkm === c.tkm) { const it = (RC - d) / 2, J = Math.max(0, vn) * .5; a.x -= nx * it; a.z -= nz * it; c.x += nx * it; c.z += nz * it; a.vx -= nx * J; a.vz -= nz * J; c.vx += nx * J; c.vz += nz * J; return; }
     const ma = a.m * (a.et.dag ? 3 : 1) * (a.giris.siper ? 1.7 : 1), mc = c.m * (c.et.dag ? 3 : 1) * (c.giris.siper ? 1.7 : 1), M = ma + mc, it = RC - d; a.x -= nx * it * mc / M; a.z -= nz * it * mc / M; c.x += nx * it * ma / M; c.z += nz * it * ma / M;
     if (vn > .5) { const sa = Math.max(0, va), sc = Math.max(0, vc), pa = a.giris.siper && a.siperT < .24 && sc > 5, pc = c.giris.siper && c.siperT < .24 && sa > 5;
       const J = vn * 1.5 + 2.6, tx = -nz, tz = nx, sp = 1.3; const ka = clv(c.vur), kc = clv(a.vur);
@@ -126,6 +131,6 @@ function yz(s, p, o, us, dt) {
   if (p.hz >= 100 && d < 9 && s.r() < .1 + us * .35) { const n = 1 + (s.r() < us) + (s.r() < us * .7); hucum(s, p, o, n, n === 3 && s.r() < us * .5); }
   if (p.ruh >= 100 && s.r() < .15 + us * .5) ruhKullan(s, p, o);
 }
-g.Sim = { DENGE, kurSim, kurMeydan, kurHedef, hucum, rakibi, firlat, adim, atil, ruhKullan, yz, R, UC, DIS0, DIS1 };
+g.Sim = { DENGE, kurSim, kurMeydan, kurTakim, kurHedef, hucum, rakibi, firlat, adim, atil, ruhKullan, yz, R, UC, DIS0, DIS1 };
 if (typeof module !== 'undefined') module.exports = g.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);
