@@ -1,13 +1,13 @@
 // Ekranlar, kayıt, füzyon atölyesi ve kendi kendine yaşayan diyar.
 (function (g) {
-const $ = id => document.getElementById(id), { vit, resim } = Sahne, ANAHTAR = 'kutsal-girdap-1', E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = id => document.getElementById(id), { vit, resim } = Sahne, E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let D = null, ekran = '', sekme = 'canavar', F = null, ganimet = null;
 const EKR = ['yukle', 'giris', 'ana', 'rakipE', 'fuzyon', 'sonuc', 'savas', 'dunya', 'arenaE', 'atolyeE'];
 function ac(e) { ekran = e; EKR.forEach(k => { $(k).hidden = k !== e; }); if (e !== 'savas') { Savas.birak(); Sahne.sec(e === 'dunya' ? (Dunya.hazir ? 'dunya' : null) : 'vitrin'); } requestAnimationFrame(yerlesim); }
 function yerlesim() { const k = $(ekran); if (!k || ekran === 'savas' || ekran === 'dunya') return; const p = k.querySelector('.panel'), u = k.querySelector('header'); if (!p) return; const T = $('tel').getBoundingClientRect(); vit.altPay = (T.bottom - p.getBoundingClientRect().top) / T.height; vit.ustPay = Math.min(.24, (u.getBoundingClientRect().bottom - T.top + 4) / T.height); }
 addEventListener('resize', () => setTimeout(yerlesim, 50));
 const aktif = () => D.depo.find(b => b.id === D.aktif) || D.depo[0];
-function kaydet() { D.son = Date.now(); try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch (_) {} }
+const kaydet = acele => { if (D) Kayit.yaz(D, acele === true); };
 const img = (b, s = '') => `<img class="res bos" alt="" data-b="${b.id}" ${s}>`;
 const BOS = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function resimle(kok, L) { kok.querySelectorAll('img[data-b]').forEach(i => { i.src = BOS; const b = L.find(x => x.id === i.dataset.b); b && resim(b, u => { i.src = u; i.classList.remove('bos'); }); }); }
@@ -68,9 +68,24 @@ $('fYap').onclick = () => { clearTimeout(ozT); const { a, b, sc } = F, c = V.bir
 let serT; function diyar() { if (!D || document.hidden || ekran === 'savas' || ['fuzyon', 'rakipE', 'arenaE', 'atolyeE'].includes(ekran)) return; V.diyarAdimi(D.d, Math.random, -1, V.top(aktif())); kaydet(); if (ekran === 'ana') { const s = $('haberSerit'), K = $('icerik'), y = K.scrollTop; s.innerHTML = hbx(D.d.haber[0]); s.classList.add('ac'); clearTimeout(serT); serT = setTimeout(() => s.classList.remove('ac'), 6000); if (sekme !== 'canavar') { ciz(); K.scrollTop = y; } } }
 setInterval(diyar, 45000);
 function yetis() { const n = Math.min(12, Math.floor((Date.now() - (D.son || Date.now())) / 600000)); for (let i = 0; i < n; i++) V.diyarAdimi(D.d, Math.random, -1, V.top(aktif())); }
-document.addEventListener('visibilitychange', () => { if (!D) return; if (document.hidden) kaydet(); else yetis(); });
+document.addEventListener('visibilitychange', () => { if (!D) return; if (document.hidden) { kaydet(true); Kayit.simdi(); } else yetis(); });
+addEventListener('pagehide', () => { if (D) { kaydet(true); Kayit.simdi(); } });
 
-function basla(ilk) { try { Sahne.kur($('tuval')); } catch (e) { $('yukle').innerHTML = '<h1>Kutsal Girdap</h1><p>Bu tarayıcı 3B grafik açamadı.</p>'; return; } Savas.kumanda(); let k = ilk && ilk.D; if (!k) try { k = JSON.parse(localStorage.getItem(ANAHTAR)); } catch (_) {} if (k && k.v === 1 && k.depo && k.depo.length) { D = Yol.tamamla(k); yetis(); Yol.gir(); } else giris(); }
+// ---- kayıt ----
+const zmn = t => { const d = new Date(t), b = new Date(), s = d.toLocaleTimeString('tr', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === b.toDateString() ? 'bugün ' + s : d.toLocaleDateString('tr', { day: 'numeric', month: 'long' }) + ' ' + s; };
+const ozt = o => `<b>${E(o.ad)}</b><small>${Math.min(+o.bolum || 1, Hikaye.GOREV.length)}. görev, ${+o.n || 0} canavar, ${+o.gal || 0} galibiyet</small><small>${zmn(+o.son)}</small>`;
+const KSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M7 20v-7h10v7"/></svg>';
+let uyardi = 0, kY = [], secT = null;
+Kayit.haber = () => { const k = Kayit.durum; $('bKay').classList.toggle('sorun', k.durum === 'hata' || !k.yerelTamam); if (k.durum === 'hata' && !uyardi && D && ekran === 'dunya') { uyardi = 1; Yol.bildir('Buluta kaydedilemedi, telefonda duruyor'); } if (k.durum === 'acik') uyardi = 0; if (!$('kayitP').hidden) kDurum(); };
+Kayit.degis = d => { D = Yol.tamamla(d); $('kayitP').hidden = true; vit.son = null; Yol.gir(); };
+const musait = () => new Promise(r => { const b = () => D && ekran !== 'dunya' && ekran !== 'ana' || Yol.konusma || !$('secim2').hidden || !$('dYuk').hidden ? setTimeout(b, 700) : r(); b(); });
+Kayit.sor = async (y, b) => { await musait(); const w = Dunya.dur; Dunya.dur = true; return new Promise(r => { $('kSor').hidden = false; $('kSorB').innerHTML = ozt(b); $('kSorT').innerHTML = ozt(y); const son = v => () => { $('kSor').hidden = true; Dunya.dur = w; r(v); }; $('kSorB').onclick = son(true); $('kSorT').onclick = son(false); }); };
+function kDurum() { const k = Kayit.durum; $('kDur').innerHTML = (k.durum === 'acik' ? `<b>${k.bekleyen ? 'Buluta yazılıyor' : 'Buluta kaydedildi'}</b><span>${k.bulutSon ? 'Son kayıt ' + zmn(k.bulutSon) + '. ' : ''}Claude hesabına bağlı, telefon değişse de durur.</span>` : k.durum === 'hata' ? `<b class="kir">Buluta kaydedilemedi</b><span>${k.sebep === 'quota_exceeded' ? 'Depo dolu.' : 'Bağlantı gelince kendiliğinden yeniden denenir.'} Oyun telefonda kayıtlı.</span>` : k.durum === 'yok' ? '<b class="kir">Bulut kaydı kapalı</b><span>Kayıt sadece bu tarayıcıda. Tarayıcı verisi silinirse gider. Bulut kaydı için oyunu Claude içinde, hesabın açıkken oyna.</span>' : '<b>Buluta bağlanıyor</b><span>Oyun telefonda kayıtlı.</span>') + (k.yerelTamam ? '' : '<span class="kir">Telefon belleğine yazılamıyor.</span>'); }
+async function kayitAc() { $('kayitP').hidden = false; kDurum(); const L = $('kYed'); L.textContent = 'Yedekler aranıyor'; try { kY = await Kayit.yedekler(); } catch (_) { kY = []; L.textContent = 'Yedeklere şu an ulaşılamıyor.'; return; } L.innerHTML = kY.length ? kY.map((y, i) => `<div class="par"><span>${ozt({ ...y.ozet, son: y.son })}${y.tur === 'ayrilan' ? '<small>Yerine başka kayıt seçilmişti</small>' : ''}</span><div><button data-y="${i}">Geri dön</button></div></div>`).join('') : '<p>Henüz yedek yok. İlki buluta bağlanınca alınır, sonra her gün bir tane.</p>'; }
+$('bKay').innerHTML = KSVG; $('bKay').onclick = () => { Savas.Ses.bas(); kaydet(true); kayitAc(); }; $('kayKapa').onclick = () => { $('kayitP').hidden = true; }; $('kSimdi').onclick = async () => { kaydet(true); await Kayit.simdi(); kDurum(); };
+$('kYed').onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (!b.classList.contains('emin')) { b.classList.add('emin'); b.textContent = 'Emin misin?'; clearTimeout(secT); secT = setTimeout(() => { b.classList.remove('emin'); b.textContent = 'Geri dön'; }, 4000); return; } clearTimeout(secT); b.disabled = true; if (!await Kayit.geriAl(kY[+b.dataset.y])) { b.textContent = 'Yedek açılamadı'; } };
+
+async function basla(ilk) { try { Sahne.kur($('tuval')); } catch (e) { $('yukle').innerHTML = '<h1>Kutsal Girdap</h1><p>Bu tarayıcı 3B grafik açamadı.</p>'; return; } Savas.kumanda(); const y = $('yukle').querySelector('p'); y.textContent = 'Kayıtlı oyunun aranıyor'; let k = ilk && ilk.D, e = Kayit.oku(); if (!k || e && e.kimlik === k.kimlik && e.sira > k.sira) k = e; const r = await Kayit.ac(k); if (r.d) { D = Yol.tamamla(r.d); yetis(); kaydet(); Yol.gir(); } else { giris(); if (r.ulasilamadi) $('gAlt').textContent = 'Bulut kaydına ulaşılamadı. Eski oyunun varsa bağlantı gelince karşına çıkar, silinmez.'; } }
 const kitapla = b => { D.kitap = D.kitap || []; if (b.no && !D.kitap.includes(b.no)) D.kitap.push(b.no); };
 g.Oyun = { get D() { return D; }, E, aktif, kaydet, ac, img, resimle, statlar, ozel, alt, vit, yerlesim, kitapla, rakip, macSonu, fuzyon, ana, diyar, get F() { return F; } };
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ D })); const git = d => setTimeout(() => basla(d), 60); hot && hot.ready ? hot.ready(git) : git(hot && hot.data);

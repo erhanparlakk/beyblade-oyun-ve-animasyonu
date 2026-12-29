@@ -18,12 +18,12 @@
   <section id="yukle" class="ekran"><h1>Kutsal Girdap</h1><p>Canavarlar uyanıyor</p></section>
 
   <section id="giris" class="ekran" hidden>
-    <header><h1>Kutsal Girdap</h1><p>Topacına bir kutsal canavar mühürle.</p></header>
+    <header><h1>Kutsal Girdap</h1><p id="gAlt">Topacına bir kutsal canavar mühürle.</p></header>
     <div class="panel"><div id="secim" class="ucSec"></div><div id="secAc"></div><button id="bSec" class="ana">Bununla başla</button></div>
   </section>
 
   <section id="ana" class="ekran" hidden>
-    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
+    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bKay" class="kare" aria-label="Kayıt ve yedekler"></button><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
     <div id="haberSerit" role="status"></div>
     <div class="panel"><nav id="sekme"><button data-s="canavar">Canavarlar</button><button data-s="topac">Topaç</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button></nav><div id="icerik"></div></div>
   </section>
@@ -58,6 +58,8 @@
   <section id="arenaE" class="ekran" hidden><header class="ust"><div><h2 id="arAd"></h2><p id="arAlt"></p></div><button class="kare" id="arGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="arIc"></div></div></section>
   <section id="atolyeE" class="ekran" hidden><header class="ust"><div><h2 id="atAd"></h2><p id="atAlt"></p></div><button class="kare" id="atGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="atSek" class="cip"></div><div id="atIc"></div></div></section>
   <div id="konus" hidden><b id="kAd"></b><p id="kSoz"></p><button id="kDev">Devam</button></div><div id="secim2" hidden></div>
+  <div id="kayitP" class="kayP" role="dialog" aria-labelledby="kayB" hidden><header><h2 id="kayB">Kayıt</h2><button id="kayKapa" class="kare" aria-label="Kapat">‹</button></header><div id="kDur" role="status"></div><button id="kSimdi" class="ana">Şimdi kaydet</button><h3>Yedekler</h3><div id="kYed"></div></div>
+  <div id="kSor" class="kayP" role="dialog" aria-labelledby="kSorH" hidden><h2 id="kSorH">İki farklı kayıt var</h2><p>Hangisiyle devam edelim? Öteki yedeklerde durur.</p><h3>Bulutta</h3><button id="kSorB"></button><h3>Bu telefonda</h3><button id="kSorT"></button></div>
   <div id="flas"></div>
   <div id="dik"><p>Telefonu dik tut.</p></div>
 </main>
@@ -75,6 +77,7 @@
 <script src="js/savas.js"></script>
 <script src="js/dunya.js"></script>
 <script src="js/yol.js"></script>
+<script src="js/kayit.js"></script>
 <script src="js/ana.js"></script>
 <script>Sinema.yukle().catch(e => console.warn(e.message));</script>
 <script async src="js/foto.js"></script>
