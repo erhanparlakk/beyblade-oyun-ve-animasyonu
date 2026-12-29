@@ -21,7 +21,7 @@ button:active{background:#4d331e;transform:translateY(1px)}button:focus-visible{
 .ucSec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ucSec button{display:flex;flex-direction:column;gap:5px;align-items:center;padding:6px;font-size:16px}.ucSec img,.res{width:100%;aspect-ratio:1;border-radius:3px;background:#4a3018;object-fit:cover;display:block}
 .on{border-color:var(--altin)!important;background:#54371e!important}
 #secAc{color:var(--sonuk);min-height:44px}
-#sekme{display:grid;grid-template-columns:repeat(5,auto);gap:5px}#sekme button{min-height:44px;padding:4px 2px;font-size:14.5px}
+#sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#sekme button{min-height:44px;padding:4px 2px;font-size:14.5px}
 #icerik,#fSec,#sIc,#rIc,#arIc,#atIc{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#icerik{display:flex;flex-direction:column;gap:8px;min-height:180px}
 .sat{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:7px;font-weight:500;flex:none}.sat b{display:block;font-size:17px;font-weight:800}.sat small{font-size:14.5px;color:var(--sonuk);display:block}.sat em{font:400 25px Rakkas,serif;text-align:right;color:var(--altin)}.sat em small{font:500 13px "Alegreya Sans",sans-serif}
 .res.bos{animation:nab 1.4s infinite alternate}@keyframes nab{to{opacity:.45}}
@@ -82,3 +82,14 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}d
 .uyk button,.ozs{text-align:left;width:100%;min-height:44px;padding:8px 11px;font-weight:500;flex:none}.uyk button b,.ozs b{display:block;font-size:16px}.uyk button small,.ozs small{display:block;font-size:14px;color:var(--sonuk)}
 .ust2{border-color:#bd96e8}.ust2 .snf{justify-self:center;margin:0}
 #fSec{max-height:38vh;overflow-y:auto}
+
+#bHuc{right:128px;bottom:calc(124px + var(--g));width:74px!important;height:74px!important;--d:0deg;font-size:15px;background:radial-gradient(circle,#26180f 58%,transparent 59%),conic-gradient(#ff8a3a var(--d),#0d0704 0)!important;border-color:var(--cizgi)!important;opacity:.8}#bHuc.dolu{background:#ff8a3a!important;color:#1d0f06;border-color:#fff3d6!important;opacity:1}
+.talim .sag .bar i{background:var(--altin)}
+#huc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#0d0704a6;touch-action:none;text-align:center}#huc[hidden]{display:none}#huc p{font-size:20px;font-weight:700;margin:0;text-shadow:0 1px 6px #000}#hucI{font:400 34px Rakkas,serif!important}
+.hucC{position:relative;width:128px;height:128px;border:6px solid var(--altin);border-radius:50%;margin:70px 0;display:grid;place-items:center}.hucC i{position:absolute;inset:-6px;border:5px solid #fff;border-radius:50%}.hucC b{font:400 30px Rakkas,serif;color:var(--altin)}
+#aTarz button{min-height:52px;font-size:16px;opacity:.75}#aTarz small{display:block;font-weight:500;font-size:13.5px}#aTarz{grid-template-columns:1fr 1fr}#aTarz .on{opacity:1;border-color:#fff3d6!important;background:var(--bakir)!important;color:#1d0f06!important}#aTarz .on small{color:#1d0f06}
+#maIc,.mk{display:flex;flex-direction:column;gap:9px}#maceraE .panel{max-height:62%}.mk{padding:11px 12px;background:#34210f;border:1px solid var(--cizgi);flex:none}.mk h3{margin:0;font:400 22px Rakkas,serif}.mk p{margin:0}.mk small{color:var(--sonuk);font-size:14.5px}.mk .bar{display:block}
+.kat{display:flex;gap:5px}.kat i{flex:1;height:12px;border:1px solid var(--cizgi);background:#0d0704}.kat .d{background:var(--altin)}.kat .s{background:var(--bakir)}
+.trn{width:100%;border-collapse:collapse;font-size:15.5px}.trn td{padding:5px 4px;border-bottom:1px solid #4a3420}.trn td:last-child{text-align:right;font-weight:800}.trn .ben{color:var(--altin);font-weight:800}
+.boya{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.boya button{min-height:56px;padding:5px 3px;font-size:13.5px}.boya i{display:block;height:16px;margin:0 6px 4px;border:1px solid #0d0704}.boya .on{border-color:var(--altin);background:#4a2f18}
+.sat.mc{grid-template-columns:1fr auto;padding:10px 12px}.sat.mc.on{border-color:var(--altin);background:#4a2f18}.sat.mc:disabled{opacity:.6}

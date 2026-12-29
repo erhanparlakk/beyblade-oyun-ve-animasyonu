@@ -43,14 +43,26 @@ const PARCA = {
   sahin:   { y: 'govde', ad: 'Şahin', s: 3, e: { sal: 5, hiz: 3 }, g: { f: 'kanat', n: 3, r: 1.02, d: .42, b: .55 } },
   hisar:   { y: 'govde', ad: 'Hisar', s: 3, e: { zir: 7, agir: 6 }, ana: 'zir', g: { f: 'burc', n: 6, r: .94, d: .13, b: 0, k: ['#7b8794', '#3e5570'] } },
   sarkac:  { y: 'govde', ad: 'Sarkaç', s: 3, e: { don: 7 }, ana: 'don', g: { f: 'dalga', n: 3, r: .9, d: .11, b: 0, k: ['#4d7f8d', '#c7ad6e'] } },
+  terazi:  { y: 'govde', ad: 'Terazi', s: 3, e: { sal: 3, zir: 3, don: 2 }, g: { f: 'pervane', n: 2, r: .98, d: .3, b: .35, k: ['#b98a52', '#5a7a68'] } },
   gokyay:  { y: 'govde', ad: 'Gökyayı', s: 4, e: { sal: 7, krit: 20, hiz: 3 }, g: { f: 'kanat', n: 4, r: 1.06, d: .44, b: .8, kat: 1 } },
   karakale:{ y: 'govde', ad: 'Kara kale', s: 4, e: { zir: 9, day: 25, agir: 8 }, ana: 'zir', g: { f: 'burc', n: 8, r: 1, d: .17, b: 0, k: ['#26242c', '#8c6fc0'], kat: 1 } },
+  kumsaati:{ y: 'govde', ad: 'Kum saati', s: 4, e: { don: 10, zir: 3 }, ana: 'don', g: { f: 'hilal', n: 3, r: 1, d: .3, b: .4, k: ['#c8a56a', '#6a4b8c'], kat: 1 } },
+  pusula:  { y: 'govde', ad: 'Pusula', s: 4, e: { sal: 4, zir: 4, hiz: 3, don: 3 }, g: { f: 'yildiz', n: 8, r: 1.06, d: .36, b: 0, k: ['#8f7bb8', '#d8c48a'], kat: 1 } },
   boran:   { y: 'govde', ad: 'Boran', s: 5, e: { sal: 10, krit: 25, hiz: 5 }, g: { f: 'pervane', n: 6, r: 1.1, d: .44, b: .9, k: ['#d3dbe6', '#2f63c9'], kat: 1, tas: 1 } },
   tutulma: { y: 'govde', ad: 'Ay tutulması', s: 5, e: { don: 11, zir: 7 }, ana: 'don', g: { f: 'hilal', n: 2, r: 1.06, d: .4, b: .7, k: ['#17141f', '#e6b84a'], kat: 1, tas: 1 } },
+  gokkusak:{ y: 'govde', ad: 'Alkım', s: 5, e: { sal: 6, zir: 6, hiz: 5, don: 5, krit: 10 }, g: { f: 'dalga', n: 7, r: 1.08, d: .24, b: .5, k: ['#4fb3a2', '#e0608a'], kat: 1, tas: 7 } },
   yedimuhur:{ y: 'govde', ad: 'Yedi Mühür', s: 6, e: { zir: 11, don: 10, sal: 6, day: 40 }, ana: 'zir', g: { f: 'burc', n: 7, r: 1.1, d: .22, b: .25, k: ['#cfa13d', '#7a1712'], kat: 2, tas: 7 } },
   girdapkalbi:{ y: 'govde', ad: 'Girdabın Kalbi', s: 6, e: { sal: 13, hiz: 8, krit: 35, kirma: 25 }, g: { f: 'kanat', n: 7, r: 1.16, d: .5, b: 1.15, k: ['#120d12', '#ff5a2a'], kat: 2, tas: 1 } }
 };
 const SINIF = ['', 'D', 'C', 'B', 'A', 'S', 'SS'], NADIR = ['', 'Sıradan', 'Düzgün işçilik', 'Usta işi', 'Nadir', 'Efsane', 'Kadim'], MARKET = 3;
+// Gövdenin tipi dövüş tarzını belirler, A ve üstü gövdelerde beceri yuvası bulunur.
+const TIP = { saldiri: { ad: 'Saldırı', ac: 'Zincir: art arda sert vuruşlar %27\'ye kadar güçlenir' }, savunma: { ad: 'Savunma', ac: 'Kalkan: sıkışınca turda iki kez açılır, hasarın çoğunu keser' }, dayanik: { ad: 'Dayanıklılık', ac: 'Her vuruşta rakibin dönüşünden çalar' }, denge: { ad: 'Denge', ac: 'Kombo: üç farklı hamle enerji verir, sonraki vuruş %32 güçlenir' } };
+for (const k in PARCA) if (PARCA[k].y === 'govde') PARCA[k].tip = { cinar: 'denge', tunc: 'savunma', degirmen: 'dayanik', kirpi: 'saldiri', sahin: 'saldiri', hisar: 'savunma', sarkac: 'dayanik', terazi: 'denge', gokyay: 'saldiri', karakale: 'savunma', kumsaati: 'dayanik', pusula: 'denge', boran: 'saldiri', tutulma: 'dayanik', yedimuhur: 'savunma', girdapkalbi: 'saldiri', gokkusak: 'denge' }[k];
+const BECERI = { kalkis: { ad: 'Hızlı kalkış', ac: 'Tura ray göstergesi %45 dolu başlar' }, ray: { ad: 'Raycı', ac: 'Ray göstergesi %40 hızlı dolar' }, kabuk: { ad: 'Kalın kabuk', ac: 'Siper %40 daha az enerji yer' }, goz: { ad: 'Keskin göz', ac: 'Kritik şansı %35 artar' }, hirsiz: { ad: 'Dönüş hırsızı', ac: 'Kritik vuruş rakipten 4 dönüş çalar' }, nefes: { ad: 'İkinci nefes', ac: 'Dönüş %20 altına inince bir kez 13 geri gelir' }, kok: { ad: 'Kök salan', ac: '%20 daha ağırdır, zor itilir' }, intikam: { ad: 'İntikam', ac: 'Kritik yiyince sonraki vuruş %40 güçlenir' }, tuy: { ad: 'Tüy gibi', ac: 'Atılma %15 daha az enerji yer' }, cagri: { ad: 'Ruh çağrısı', ac: 'Ruh göstergesi %15 hızlı dolar' } };
+const yuva = p => p.bos || PARCA[p.t].y !== 'govde' ? 0 : Math.max(0, PARCA[p.t].s - 3), tipi = p => TIP[PARCA[p.t].tip];
+// Kaplama: gövdenin rengi ve deseni. Boyası, yenilen canavarların bıraktığı özden çıkar.
+const BOYA = { ates: { ad: 'Kor kızılı', k: ['#a8321c', '#ff9a3a'] }, su: { ad: 'Derin mavi', k: ['#1f5f9e', '#8fe0ee'] }, yildirim: { ad: 'Şimşek sarısı', k: ['#c99a12', '#2a2620'] }, toprak: { ad: 'Bakır toprağı', k: ['#8a5a33', '#d9a866'] }, ruzgar: { ad: 'Yel yeşili', k: ['#2f7d62', '#d2efdc'] }, buz: { ad: 'Kırağı beyazı', k: ['#a9cfe0', '#34607c'] }, golge: { ad: 'Gece moru', k: ['#3a2752', '#c06be0'] }, isik: { ad: 'Fildişi', k: ['#e9dfc4', '#c9962e'] } };
+const DESEN = { sade: { ad: 'Sade', oz: 0 }, halka: { ad: 'Halkalı', oz: 3 }, burgu: { ad: 'Burgulu', oz: 5 }, perçin: { ad: 'Perçinli', oz: 5 }, pençe: { ad: 'Pençe izi', oz: 8 }, gunes: { ad: 'Güneş', oz: 12 } };
 // Ek özellikler: sınıf yükseldikçe parçaya rastgele özellik işlenir. Sayısı ve büyüklüğü sınıfa bağlıdır.
 const EK = { sal: ['Keskin', 1], zir: ['Sağlam', 1], hiz: ['Çevik', .9], don: ['Kararlı', 1], krit: ['Isırgan', 4], agir: ['Tok', 2], kirma: ['Ezici', 5], day: ['Kırılmaz', 5] }, EKN = [0, 0, 1, 1, 2, 2, 3], EKB = [0, 0, 1.5, 2, 2.5, 3, 4];
 function ekle(s, r) { const K = Object.keys(EK), o = []; for (let i = 0; i < EKN[s]; i++) { const k = K.splice(Math.floor(r() * K.length), 1)[0]; o.push([k, Math.round(EKB[s] * EK[k][1] * (.8 + r() * .5) * 10) / 10]); } return o; }
@@ -61,7 +73,7 @@ const baslangic = () => [yeni('cirak'), yeni('ham'), yeni('bilye'), yeni('cinar'
 const KABA = { disli: 'cirak', hazne: 'ham', topuz: 'bilye', govde: 'cinar' }, bos = y => ({ id: 'bos', t: KABA[y], n: 0, bos: 1 });
 function tekEtki(p) { const T = PARCA[p.t], o = {}; if (p.kirik || p.bos) { o[T.ana || YUVA[T.y].ana] = p.bos ? -4 : -6; return o; } for (const k in T.e) o[k] = T.e[k] > 0 ? T.e[k] * (1 + .06 * p.n) : T.e[k]; const a = T.ana || YUVA[T.y].ana; o[a] = (o[a] || 0) + ART[p.n] * (T.y === 'govde' ? .4 : 1); (p.o || []).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); if (T.y === 'hazne') o.day = (o.day || 0) + p.n * 5; if (T.y === 'disli') { o.krit = (o.krit || 0) + p.n * 3; o.kirma = (o.kirma || 0) + p.n * 4; } return o; }
 // Üç parçanın dövüşteki çarpanları
-function etki(L) { const o = { sal: 1, zir: 1, hiz: 1, don: 1, krit: 1, agir: 1, kirma: 1, day: 1 }; L.forEach(p => { if (!p) return; const e = tekEtki(p); for (const k in e) o[k] += e[k] / 100; }); return o; }
+function etki(L) { const o = { sal: 1, zir: 1, hiz: 1, don: 1, krit: 1, agir: 1, kirma: 1, day: 1 }; L.forEach(p => { if (!p) return; const e = tekEtki(p); for (const k in e) o[k] += e[k] / 100; if (PARCA[p.t].y === 'govde') { o.tip = p.kirik || p.bos ? undefined : PARCA[p.t].tip; o.bec = p.kirik ? [] : (p.b || []).slice(0, yuva(p)); } }); return o; }
 const carpan = L => { const e = etki(L); return 1 + (e.sal - 1) * .55 + (e.zir - 1) * .45 + (e.hiz - 1) * .4 + (e.don - 1) * .4 + (e.krit - 1) * .06; };
 const sans = p => Math.min(1, SANS[p.n] + (p.isi || 0) * .05);
 const ucret = p => ({ toz: TOZ[p.n], akce: AKCE[p.n] }), onarim = p => ({ toz: 2 + p.n, akce: 40 + 35 * p.n });
@@ -70,16 +82,16 @@ function bas(p, r = Math.random) { if (p.n >= 9 || p.kirik) return null; if (r()
 const havuz = (y, enAz, enCok) => Object.keys(PARCA).filter(k => (!y || PARCA[k].y === y) && PARCA[k].s >= enAz && PARCA[k].s <= enCok);
 const secL = (L, r) => L[Math.floor(r() * L.length)];
 // Düşme ağırlıkları, D'den SS'ye. Diyarın ilerisinde (sv) üst sınıfların payı artar.
-const DUSME = { yol: [70, 22, 6.5, 1.3, .16, .02], iri: [0, 58, 32, 8.4, 1.4, .2], arena: [32, 38, 23, 6, .9, .1], usta: [0, 0, 64, 29, 6.2, .8] };
+const DUSME = { yol: [70, 22, 6.5, 1.3, .16, .02], iri: [0, 58, 32, 8.4, 1.4, .2], arena: [32, 38, 23, 6, .9, .1], usta: [0, 0, 64, 29, 6.2, .8], kule: [0, 30, 48, 18, 3.4, .6], kale: [0, 10, 52, 30, 7, 1] };
 const oranlar = (kaynak, sv = 1) => { const L = DUSME[kaynak].map((w, i) => w * Math.pow(1 + Math.min(8, sv) * .05, i)), n = L.reduce((a, b) => a + b, 0); return L.map(w => w / n); };
 function ganimet(sv, kaynak = 'yol', r = Math.random) { const L = oranlar(kaynak, sv); let x = r(), s = 1; for (let i = 0; i < 6; i++) { if (L[i]) s = i + 1; if ((x -= L[i]) < 0) break; } return yeni(secL(havuz(null, s, s), r), Math.max(0, Math.min(5, Math.floor(r() * (1 + sv * .6)) - (s > 3 ? s - 3 : 0))), r); }
 // Rakip topacı: sv arttıkça parça sınıfı ve basamağı yükselir. Aynı tohum aynı takımı verir.
-function takimYap(sv, tohum) { let s = (tohum * 7919 + 17) % 2147483647; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r(); return Object.keys(YUVA).map(y => { const u = Math.max(1, Math.min(6, Math.round(.75 + sv * .46 + r() * .9 - .45))), p = yeni(secL(havuz(y, u, u), r), Math.max(0, Math.min(9, Math.round(sv - 1.2 + r() * 1.4))), r); p.id = 'r'; return p; }); }
+function takimYap(sv, tohum) { let s = (tohum * 7919 + 17) % 2147483647; const r = () => (s = s * 16807 % 2147483647) / 2147483647; r(); return Object.keys(YUVA).map(y => { const u = Math.max(1, Math.min(6, Math.round(.75 + sv * .46 + r() * .9 - .45))), p = yeni(secL(havuz(y, u, u), r), Math.max(0, Math.min(9, Math.round(sv - 1.2 + r() * 1.4))), r); p.id = 'r'; if (y === 'govde') p.b = Object.keys(BECERI).filter(() => r() < .5).slice(0, yuva(p)); return p; }); }
 const sinif = p => p.bos ? '' : SINIF[PARCA[p.t].s], fiyat = p => Math.round([0, 70, 230, 680][PARCA[p.t].s] * (PARCA[p.t].y === 'govde' ? 1.5 : 1) * (1 + p.n * .25)), erit = p => [0, 2, 4, 8, 18, 45, 120][PARCA[p.t].s] + Math.round(p.n * p.n * .9);
 const adi = p => p.bos ? 'Boş yuva' : PARCA[p.t].ad + (p.n ? ' +' + p.n : '');
 const ekYaz = p => (p.o || []).map(([k, v]) => `${EK[k][0]}: ${ETKI[k].toLocaleLowerCase('tr')} +%${Math.round(v)}`);
 const adiS = p => adi(p) + (p.bos ? '' : ` (${sinif(p)})`);
 const yaz = e => Object.keys(e).filter(k => Math.abs(e[k]) >= .5).map(k => `${ETKI[k]} ${e[k] > 0 ? '+' : ''}%${Math.round(e[k])}`.replace('+%', '+%').replace(/%-/, '-%'));
-g.Parca = { SINIF, MARKET, DUSME, oranlar, sinif, adiS, ekYaz, fiyat, erit, bos, ekle, YUVA, PARCA, ETKI, NADIR, SANS, yeni, baslangic, tekEtki, etki, carpan, sans, ucret, onarim, bas, havuz, ganimet, takimYap, adi, yaz };
+g.Parca = { BOYA, DESEN, TIP, BECERI, yuva, tipi, SINIF, MARKET, DUSME, oranlar, sinif, adiS, ekYaz, fiyat, erit, bos, ekle, YUVA, PARCA, ETKI, NADIR, SANS, yeni, baslangic, tekEtki, etki, carpan, sans, ucret, onarim, bas, havuz, ganimet, takimYap, adi, yaz };
 if (typeof module !== 'undefined') module.exports = g.Parca;
 })(typeof window !== 'undefined' ? window : globalThis);

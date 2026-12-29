@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kutsal Girdap</title>
-<meta name="claude:search" content="Telefon için dikey ekranlı, açık dünyalı topaç dövüş oyunu. Yedi şehri gez, yol düşmanlarıyla ve arenalarda kapış, D'den SS'ye altı sınıfta topaç ve parça topla, marketten al ya da dövüşlerden düşür, +9'a kadar bas, rakibin kutsal canavarını al, parça parça seçerek kendi canavarınla birleştir. Rakipler de senden bağımsız füzyon yapıp gelişir.">
+<meta name="claude:search" content="Telefon için dikey ekranlı, açık dünyalı topaç dövüş oyunu. Yedi şehri gez, yol düşmanlarıyla ve arenalarda kapış, D'den SS'ye altı sınıfta topaç ve parça topla, marketten al ya da dövüşlerden düşür, +9'a kadar bas, rakibin kutsal canavarını al, parça parça seçerek kendi canavarınla birleştir. Gök Kalesi, turnuva, takım maçı, meydan savaşı, sonsuz kule ve günlük görevler var.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d110a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
   <section id="ana" class="ekran" hidden>
     <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bKay" class="kare" aria-label="Kayıt ve yedekler"></button><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
     <div id="haberSerit" role="status"></div>
-    <div class="panel"><nav id="sekme"><button data-s="canavar">Canavarlar</button><button data-s="topac">Topaç</button><button data-s="gorunus">Görünüş</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button></nav><div id="icerik"></div></div>
+    <div class="panel"><nav id="sekme"><button data-s="canavar">Canavarlar</button><button data-s="topac">Topaç</button><button data-s="gorunus">Görünüş</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button><button data-s="macera">Macera</button></nav><div id="icerik"></div></div>
   </section>
 
   <section id="rakipE" class="ekran" hidden><header class="ust"><div><h2 id="rAd"></h2><p id="rAlt"></p></div><button class="kare geri" aria-label="Geri">‹</button></header><div class="panel" id="rIc"></div></section>
@@ -41,8 +41,9 @@
     <div class="hud"><div class="oy"><b id="hAd1"></b><span class="bar"><i id="sp1"></i></span><span class="bar ince"><i id="kl1"></i></span><span class="puan" id="s1"></span></div><div class="oy sag"><b id="hAd2"></b><span class="bar"><i id="sp2"></i></span><span class="bar ince"><i id="kl2"></i></span><span class="puan" id="s2"></span></div></div>
     <div id="mesaj" role="status"></div>
     <div id="kumanda"><div id="joy"><div id="joyt"><div id="joyk"></div></div><span>Sürükle</span></div>
-      <div class="dug"><button id="bRuh"><span>Ruh</span></button><button id="bSiper"><span>Siper</span></button><button id="bAtil"><span>Atıl</span></button></div><span class="bar enerji"><i id="en"></i></span><small id="hEl"></small></div>
-    <div id="atis" hidden><p>İşaret altın çizgideyken dokun</p><div class="olcer"><b></b><div id="igne"><i></i></div></div></div>
+      <div class="dug"><button id="bHuc"><span>Hücum</span></button><button id="bRuh"><span>Ruh</span></button><button id="bSiper"><span>Siper</span></button><button id="bAtil"><span>Atıl</span></button></div><span class="bar enerji"><i id="en"></i></span><small id="hEl"></small></div>
+    <div id="huc" hidden><p id="hucI"></p><div class="hucC"><i id="hucH"></i><b id="hucS"></b></div><p>Halka altın çizgiye gelince dokun</p></div>
+    <div id="atis" hidden><div id="aTarz" class="iki"><button class="on" data-y="0">Düz atış<small>Dönüş tam</small></button><button data-y="1">Yatık atış<small>Hızlı, raya yakın</small></button></div><p>Sürükleyip nişan al, işaret altın çizgideyken bırak</p><div class="olcer"><b></b><div id="igne"><i></i></div></div></div>
   </section>
   <section id="dunya" class="ekran" hidden>
     <div id="dBak"></div><div id="dJoy"><div id="dJoyt" class="joyt"><div id="dJoyk" class="joyk"></div></div></div>
@@ -56,6 +57,7 @@
     <div id="harita" hidden><header><h2>Savrun diyarı</h2><button id="hKapa" class="kare" aria-label="Haritayı kapat">‹</button></header><canvas id="hTuval"></canvas><p>Gittiğin şehre dokun, oraya dön.</p><div id="hList"></div></div>
   </section>
   <section id="arenaE" class="ekran" hidden><header class="ust"><div><h2 id="arAd"></h2><p id="arAlt"></p></div><button class="kare" id="arGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="arIc"></div></div></section>
+  <section id="maceraE" class="ekran" hidden><header class="ust"><div><h2 id="maAd"></h2><p id="maAlt"></p></div><button class="kare" id="maGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="maIc"></div></div></section>
   <section id="atolyeE" class="ekran" hidden><header class="ust"><div><h2 id="atAd"></h2><p id="atAlt"></p></div><button class="kare" id="atGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="atSek" class="cip"></div><div id="atIc"></div></div></section>
   <div id="konus" hidden><b id="kAd"></b><p id="kSoz"></p><button id="kDev">Devam</button></div><div id="secim2" hidden></div>
   <div id="kayitP" class="kayP" role="dialog" aria-labelledby="kayB" hidden><header><h2 id="kayB">Kayıt</h2><button id="kayKapa" class="kare" aria-label="Kapat">‹</button></header><div id="kDur" role="status"></div><button id="kSimdi" class="ana">Şimdi kaydet</button><h3>Yedekler</h3><div id="kYed"></div></div>
@@ -77,6 +79,7 @@
 <script src="js/savas.js"></script>
 <script src="js/dunya.js"></script>
 <script src="js/yol.js"></script>
+<script src="js/macera.js"></script>
 <script src="js/kayit.js"></script>
 <script src="js/ana.js"></script>
 <script>Sinema.yukle().catch(e => console.warn(e.message));</script>

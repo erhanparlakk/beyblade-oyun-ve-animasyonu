@@ -9,6 +9,7 @@ Telefonda oynanan, dikey ekranlı, açık dünyalı bir topaç dövüş oyunu. Y
 - `js/hikaye.js`: şehirler, yollar, kişiler, görevler
 - `js/dunya.js`: açık dünya, şehirler, halk, yol düşmanları, oyuncu
 - `js/kayit.js`: kayıt. Telefonda iki kopya, Claude içinde açılınca hesaba bağlı bulut kaydı ve yedekler
+- `js/macera.js`: Gök Kalesi, turnuva, dostluklar, takım, meydan, hedef talimi, kule, günlük görevler, kaplama ve beceriler
 - `js/yol.js`: dünya göstergeleri, konuşmalar, görev akışı, demirci, harita
 - `js/sim.js`: dövüş fiziği ve yapay zekâ
 - `js/savas.js`: arena, topaçlar, dokunmatik kumanda, sesler
