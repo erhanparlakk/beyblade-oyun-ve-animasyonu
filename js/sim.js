@@ -5,13 +5,15 @@ const UC = .27, DIS0 = .38, DIS1 = .66; // cep açıları (kuzeyden): uçurum ve
 function topac(b, x, z, oyuncu) { return { b, x, z, vx: 0, vz: 0, r: .95, oyuncu, spin: 100, kilit: 100, en: 100, ruh: b.mu.includes('ucgoz') ? 50 : 0, atilT: 0, atilCd: 0, siper: 0, siperT: 0, ray: 0, rayCd: 1, rayY: 1, et: {}, izler: [], son: 9, giris: { x: 0, z: 0, siper: false }, aiT: 0, yatik: 0 }; }
 // ölçülmüş denge payları: gövde ve ruh gücü başına vuruş çarpanı (node test/denge.js ayarla)
 const DENGE = { boru: 1.02, evren: 1.1, tugrul: 1.08, boga: 0.86, bag: 0.93, pars: 0.94, sigin: 1.14, uyuz: 0.91, ejder: 0.96, mamut: 0.9, timsah: 0.82, at: 1.05, orumcek: 1.05, yarasa: 1.12, ahtapot: 1.04, azrail: 1.05, seraf: 0.99, ofan: 1.05, ifrit: 0.84, karakura: 1.1, ates: 1.04, su: 1.04, yildirim: 0.98, toprak: 1.05, ruzgar: 1.04, buz: 1.02, golge: 0.91, isik: 0.91 };
+const NOTR = { sal: 1, zir: 1, hiz: 1, don: 1, krit: 1, agir: 1, kirma: 1, day: 1 }; // parçasız topaç
 function kurSim(b1, b2, r = Math.random) {
   const a = topac(b1, 0, 6.2, true), c = topac(b2, 0, -5, false), s = { a, c, t: 0, olay: [], bitti: null, r };
   const pw = (x, y, e) => Math.pow(x / y, e);
   [[a, c], [c, a]].forEach(([p, o]) => { const P = p.b.st, O = o.b.st, oz = k => p.b.ex.includes(k), mu = k => p.b.mu.includes(k), T1 = V.top(p.b), T2 = V.top(o.b);
     p.vur = pw(P[0] / T1, O[2] / T2, .62) * pw(T1, T2, .75) * (oz('boynuz') ? 1.08 : 1) * (DENGE[p.b.p.govde] || 1) * p.b.el.reduce((k, e) => k * (DENGE[e] || 1), 1); p.kir = oz('dis') ? 1.15 : 1; p.kor = oz('kabuk') ? .82 : 1;
     p.hiz = pw(P[1] / T1, .25, .7) * pw(T1, T2, .25); p.yon = oz('yelpaze') ? 1.22 : 1; p.azal = pw(.25, P[3] / T1, .8) * pw(T2, T1, .4) * (oz('catal') ? .76 : 1);
-    p.atilE = 34 * (oz('kanat') ? .7 : 1); p.enH = 21 * (mu('cifte') ? 1.25 : 1); p.ruhH = oz('yele') ? 1.2 : 1; p.kis = oz('kiskac'); p.tir = oz('tirpan'); p.can = oz('altikanat'); p.goz = oz('halka'); p.alz = oz('alaz'); p.zar = oz('zar'); if (o.b.ex.includes('kabus')) p.yon *= .86; p.m = mu('dev') ? 1.35 : 1; p.sure = mu('tac') ? 1.2 : 1; });
+    p.atilE = 34 * (oz('kanat') ? .7 : 1); p.enH = 21 * (mu('cifte') ? 1.25 : 1); p.ruhH = oz('yele') ? 1.2 : 1; p.kis = oz('kiskac'); p.tir = oz('tirpan'); p.can = oz('altikanat'); p.goz = oz('halka'); p.alz = oz('alaz'); p.zar = oz('zar'); if (o.b.ex.includes('kabus')) p.yon *= .86; p.m = mu('dev') ? 1.35 : 1; p.sure = mu('tac') ? 1.2 : 1;
+    const k = p.tk = p.b.tk || NOTR; p.vur *= k.sal; p.kor /= k.zir; p.hiz *= k.hiz; p.azal /= k.don; p.m *= k.agir; });
   return s;
 }
 function firlat(p, q) { p.spin = 72 + 28 * q; const h = 5 + 8 * q; p.vz = (p.z > 0 ? -1 : 1) * h * .6; p.vx = (p.z > 0 ? 1 : -1) * h; }
@@ -21,6 +23,14 @@ function hasar(s, p, o, n, sp) { // p -> o
   if (o.b.mu.includes('kristal')) p.kilit -= k * .15;
   o.kilit -= k; if (o.kilit <= 0 && o.can) { o.can = false; o.kilit = 18; s.olay.push({ t: 'can', p: o }); } if (p.alz && p.atilT > 0) o.kor2 = 1.6; o.spin -= d; o.son = 0; if (p.kis) { const c = Math.min(.35, d); o.spin -= c; p.spin = Math.min(100, p.spin + c); }
   p.ruh += (k * 1.3 + 1.5) * p.ruhH; o.ruh += k * 1.1 * o.ruhH; return k;
+}
+// Sert vuruşlar bazen kritik olur; kritik vuruş çok nadiren rakibin topacını kırar. İkisi de saldırı gücüne bağlıdır.
+const KRIT = .06, KIRMA = .008;
+function kritik(s, p, o, h, n) {
+  if (h < 9 || s.bitti || s.r() >= KRIT * p.tk.krit * Math.min(1.5, (h - 5) / 8)) return n;
+  s.olay.push({ t: 'krit', p, o, x: o.x, z: o.z });
+  if (!o.et.dag && s.r() < KIRMA * Math.pow(p.vur, 1.5) * p.tk.kirma / o.tk.day * (o.giris.siper ? .3 : 1)) { o.kirildi = 1; bitir(s, p, 'kirik', 4); }
+  return n * 1.7;
 }
 const GUC = {
   ates: (s, p, o, k) => { p.et.alev = 5 * k * p.sure; },
@@ -67,8 +77,8 @@ function adim(s, dt) {
       const J = vn * 1.5 + 2.6, tx = -nz, tz = nx, sp = 1.3; const ka = clv(c.vur), kc = clv(a.vur);
       a.vx -= nx * J * mc / M * ka * (pa ? .25 : 1) - tx * sp; a.vz -= nz * J * mc / M * ka * (pa ? .25 : 1) - tz * sp; c.vx += nx * J * ma / M * kc * (pc ? .25 : 1) - tx * sp; c.vz += nz * J * ma / M * kc * (pc ? .25 : 1) - tz * sp;
       const f = q => (q * .15 + (q > 9 ? (q - 9) * .24 : 0));
-      if (pa) { hasar(s, a, c, f(sc) * 1.1, 2); c.vx += nx * 7; c.vz += nz * 7; a.en = Math.min(100, a.en + 25); s.olay.push({ t: 'karsi', p: a }); } else hasar(s, c, a, f(sc) + vn * .035, vn * .06);
-      if (pc) { hasar(s, c, a, f(sa) * 1.1, 2); a.vx -= nx * 7; a.vz -= nz * 7; c.en = Math.min(100, c.en + 25); s.olay.push({ t: 'karsi', p: c }); } else hasar(s, a, c, f(sa) + vn * .035, vn * .06);
+      if (pa) { hasar(s, a, c, f(sc) * 1.1, 2); c.vx += nx * 7; c.vz += nz * 7; a.en = Math.min(100, a.en + 25); s.olay.push({ t: 'karsi', p: a }); } else hasar(s, c, a, kritik(s, c, a, sc, f(sc)) + vn * .035, vn * .06);
+      if (pc) { hasar(s, c, a, f(sa) * 1.1, 2); a.vx -= nx * 7; a.vz -= nz * 7; c.en = Math.min(100, c.en + 25); s.olay.push({ t: 'karsi', p: c }); } else hasar(s, a, c, kritik(s, a, c, sa, f(sa)) + vn * .035, vn * .06);
       a.ray = c.ray = 0; s.olay.push({ t: 'vurus', x: a.x + nx * .95, z: a.z + nz * .95, g: vn, kim: sa > sc ? a : c }); } }
   if (!s.bitti) { const kir = [a, c].filter(p => p.kilit <= 0), dur = [a, c].filter(p => p.spin <= 0);
     if (kir.length) { const y = kir.length > 1 ? (a.kilit < c.kilit ? a : c) : kir[0]; y.kirildi = 1; bitir(s, y === a ? c : a, 'kilit', 2); }

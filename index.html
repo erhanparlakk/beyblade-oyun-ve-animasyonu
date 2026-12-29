@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kutsal Girdap</title>
-<meta name="claude:search" content="Telefon için dikey ekranlı topaç dövüş oyunu. Topacını yönlendir, rakibin kutsal canavarını al, parça parça seçerek kendi canavarınla birleştir. Rakipler de senden bağımsız füzyon yapıp gelişir.">
+<meta name="claude:search" content="Telefon için dikey ekranlı, açık dünyalı topaç dövüş oyunu. Yedi şehri gez, yol düşmanlarıyla ve arenalarda kapış, topacının dişlisini, haznesini ve topuzunu +9'a kadar bas, rakibin kutsal canavarını al, parça parça seçerek kendi canavarınla birleştir. Rakipler de senden bağımsız füzyon yapıp gelişir.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d110a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,9 @@
   </section>
 
   <section id="ana" class="ekran" hidden>
-    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button></header>
+    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
     <div id="haberSerit" role="status"></div>
-    <div class="panel"><nav id="sekme"><button data-s="arena">Arena</button><button data-s="canavar">Canavarlar</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button></nav><div id="icerik"></div></div>
+    <div class="panel"><nav id="sekme"><button data-s="canavar">Canavarlar</button><button data-s="topac">Topaç</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button></nav><div id="icerik"></div></div>
   </section>
 
   <section id="rakipE" class="ekran" hidden><header class="ust"><div><h2 id="rAd"></h2><p id="rAlt"></p></div><button class="kare geri" aria-label="Geri">‹</button></header><div class="panel" id="rIc"></div></section>
@@ -44,17 +44,35 @@
       <div class="dug"><button id="bRuh"><span>Ruh</span></button><button id="bSiper"><span>Siper</span></button><button id="bAtil"><span>Atıl</span></button></div><span class="bar enerji"><i id="en"></i></span><small id="hEl"></small></div>
     <div id="atis" hidden><p>İşaret altın çizgideyken dokun</p><div class="olcer"><b></b><div id="igne"><i></i></div></div></div>
   </section>
+  <section id="dunya" class="ekran" hidden>
+    <div id="dBak"></div><div id="dJoy"><div id="dJoyt" class="joyt"><div id="dJoyk" class="joyk"></div></div></div>
+    <button id="gKart"><b id="gBol"></b><span id="gMet"></span><small id="gUz"></small></button>
+    <canvas id="mini" width="116" height="116" role="button" aria-label="Haritayı aç"></canvas>
+    <div class="kese"><span><b id="dAkce"></b> akçe</span><span><b id="dToz"></b> toz</span></div>
+    <button id="bMenu">Menü</button><button id="bEt" class="ana" hidden><span></span></button>
+    <div id="bildir" role="status"></div>
+    <div id="kart" hidden></div>
+    <div id="dYuk" hidden><h2>Savrun diyarı</h2><p id="dYukS"></p><span class="bar"><i id="dYukB"></i></span></div>
+    <div id="harita" hidden><header><h2>Savrun diyarı</h2><button id="hKapa" class="kare" aria-label="Haritayı kapat">‹</button></header><canvas id="hTuval"></canvas><p>Gittiğin şehre dokun, oraya dön.</p><div id="hList"></div></div>
+  </section>
+  <section id="arenaE" class="ekran" hidden><header class="ust"><div><h2 id="arAd"></h2><p id="arAlt"></p></div><button class="kare" id="arGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="arIc"></div></div></section>
+  <section id="atolyeE" class="ekran" hidden><header class="ust"><div><h2 id="atAd"></h2><p id="atAlt"></p></div><button class="kare" id="atGeri" aria-label="Geri">‹</button></header><div class="panel"><div id="atSek" class="cip"></div><div id="atIc"></div></div></section>
+  <div id="konus" hidden><b id="kAd"></b><p id="kSoz"></p><button id="kDev">Devam</button></div><div id="secim2" hidden></div>
   <div id="flas"></div>
   <div id="dik"><p>Telefonu dik tut.</p></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/katalog.js"></script>
 <script src="js/veri.js"></script>
+<script src="js/parca.js"></script>
+<script src="js/hikaye.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/doku.js"></script>
 <script src="js/canavar.js"></script>
 <script src="js/sahne.js"></script>
 <script src="js/savas.js"></script>
+<script src="js/dunya.js"></script>
+<script src="js/yol.js"></script>
 <script src="js/ana.js"></script>
 </body>
 </html>

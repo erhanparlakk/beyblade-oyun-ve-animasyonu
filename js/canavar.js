@@ -272,7 +272,7 @@ function kur(b, kal = 1) {
   function pari(renk, s, o) { const m = new T.Sprite(new T.SpriteMaterial({ map: isilti(), color: renk, transparent: true, opacity: o, depthWrite: false, blending: T.AdditiveBlending })); m.scale.setScalar(s); return m; }
   G.add(B.bas(MZ)); Kg.add(K.bas(MZ)); G.add(Kg); an.push(t => { Kg.rotation.y = Math.sin(t * .7) * .09; Kg.rotation.x = Math.sin(t * 1.1) * .035 + (R.eg || 0); });
   if (R.insan || R.cark) an.push(t => { G.children.forEach(o => { if (o.userData.y0 === undefined) o.userData.y0 = o.position.y; o.position.y = o.userData.y0 + Math.sin(t * 1.4) * .035; }); });
-  let ust = R.bas[1] + .4; G.userData = { boy: ust, bas: R.bas, an, oynat: t => { zaman.value = t; an.forEach(f => f(t)); }, bosalt: () => { G.traverse(o => { if (o.geometry && ![gozG, gozG2, kure].includes(o.geometry)) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); }); } };
+  let ust = R.bas[1] + .4; G.userData = { boy: ust, bas: R.bas, kafa: Kg, yuru: { dort: !!DORT[p.govde], iki: INSAN.includes(p.govde) || HAVA.includes(p.govde), kalca: (DORT[p.govde] || {}).L || .8 }, an, oynat: t => { zaman.value = t; an.forEach(f => f(t)); }, bosalt: () => { G.traverse(o => { if (o.geometry && ![gozG, gozG2, kure].includes(o.geometry)) o.geometry.dispose(); if (o.material && o.material.dispose) o.material.dispose(); }); } };
   if (b.mu.includes('dev')) G.scale.setScalar(1.12); G.userData.oynat(r() * 5); return G;
 }
 // iris öne (+z) bakan göz küresi
