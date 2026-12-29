@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0;background:#e9d9b8"><canvas id=c></canvas><script src="three.min.js"></script><script src="../js/veri.js"></script><script src="../js/canavar.js"></script><script>
+const T=THREE,R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(1400,1050);R.outputEncoding=T.sRGBEncoding;R.setScissorTest(true);
+let s=1;Math.random=()=>((s=(s*1664525+1013904223)>>>0)/4294967296);
+const k=Object.keys(V.TUR),e=['ates','su','ruzgar','toprak','buz','isik','yildirim','golge'];const L=[];
+const mod=location.hash.slice(1);
+if(mod!=='f'){k.forEach((t,i)=>L.push(V.dogur(t,e[i],180)));[0,1,2,3,4,5,6,7].forEach(i=>{const b=V.dogur(k[i],e[i],180);b.nesil=5;b.id='x'+i;L.push(b)})}
+else{for(let i=0;i<16;i++){let b=V.birlestir(L[0]&&i%4?L[i-1]:V.dogur(k[(i*3)%8],e[(i*5)%8],180),V.dogur(k[(i*5+1)%8],e[(i*3+2)%8],180),{},Math.random,.8);L.push(b)}}
+let t0=performance.now();L.forEach((b,i)=>{const S=new T.Scene();S.background=Canavar.renk('#e9d9b8');S.add(new T.HemisphereLight('#fff6e0','#8a6f58',1.0));const d=new T.DirectionalLight('#fff',1.7);d.position.set(2,4,3);S.add(d);const q=new T.DirectionalLight('#9fd8ff',.9);q.position.set(-3,2,-3);S.add(q);const g=Canavar.kur(b);S.add(g);g.rotation.y=-.65;const cam=new T.PerspectiveCamera(30,350/262,.1,50);const h=Math.max(1.5,g.userData.boy);cam.position.set(0,h*.75,h*2.3+1.6);cam.lookAt(0,h*.46,0);const x=i%4,y=i>>2;R.setViewport(x*350,1050-(y+1)*262,350,262);R.setScissor(x*350,1050-(y+1)*262,350,262);R.render(S,cam)});document.title='ok '+Math.round((performance.now()-t0)/L.length);window.adlar=L.map(b=>b.ad+' n'+b.nesil)
+</script>
