@@ -3,8 +3,8 @@
 const R = 10, RC = 1.9, cl = (x, a, b) => Math.max(a, Math.min(b, x)), hyp = Math.hypot;
 const UC = .27, DIS0 = .38, DIS1 = .66; // cep açıları (kuzeyden): uçurum ve iki dış cep
 function topac(b, x, z, oyuncu) { return { b, x, z, vx: 0, vz: 0, r: .95, oyuncu, spin: 100, kilit: 100, en: 100, ruh: b.mu.includes('ucgoz') ? 50 : 0, atilT: 0, atilCd: 0, siper: 0, siperT: 0, ray: 0, rayCd: 1, rayY: 1, et: {}, izler: [], son: 9, giris: { x: 0, z: 0, siper: false }, aiT: 0, yatik: 0 }; }
-// denge payları: gövde ve ruh gücü başına vuruş çarpanı. Tablo henüz boş, ayar yapılmadı
-const DENGE = {/*D*/};
+// ölçülmüş denge payları: gövde ve ruh gücü başına vuruş çarpanı (node test/denge.js ayarla)
+const DENGE = { boru: 1.02, evren: 1.1, tugrul: 1.08, boga: 0.86, bag: 0.93, pars: 0.94, sigin: 1.14, uyuz: 0.91, ejder: 0.96, mamut: 0.9, timsah: 0.82, at: 1.05, orumcek: 1.05, yarasa: 1.12, ahtapot: 1.04, azrail: 1.05, seraf: 0.99, ofan: 1.05, ifrit: 0.84, karakura: 1.1, ates: 1.04, su: 1.04, yildirim: 0.98, toprak: 1.05, ruzgar: 1.04, buz: 1.02, golge: 0.91, isik: 0.91 };
 function kurSim(b1, b2, r = Math.random) {
   const a = topac(b1, 0, 6.2, true), c = topac(b2, 0, -5, false), s = { a, c, t: 0, olay: [], bitti: null, r };
   const pw = (x, y, e) => Math.pow(x / y, e);

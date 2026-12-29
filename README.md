@@ -12,4 +12,4 @@ Telefonda oynanan, dikey ekranlı bir topaç dövüş oyunu. Oyuncu topacını k
 - `js/canavar.js`: canavarların 3B modelleri
 - `arastirma.md`: Beyblade serisi ve oyunları üzerine araştırma
 
-Testler: `node test/genetik.js` ve `node test/dovus.js 1` (1-4). Tarayıcı testleri: `node test/oyna.js KLASÖR mac|fuz|kitap` ve `node test/cek.js KLASÖR k,0,4`. Bunlar için three.js r128 dosyası `test/three.min.js` olarak indirilmeli (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js).
+Testler: `node test/genetik.js` ve `node test/dovus.js 1` (1-4), soy dengesi için `node test/denge.js`. Tarayıcı testleri: `node test/oyna.js KLASÖR mac|fuz|kitap` ve `node test/cek.js KLASÖR k,0,4`. Bunlar için three.js r128 dosyası `test/three.min.js` olarak indirilmeli (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js).
