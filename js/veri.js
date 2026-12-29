@@ -1,6 +1,7 @@
 // Veri ve genetik: elementler, türler, özellikler, füzyon, diyar simülasyonu.
 // Tarayıcı ve node ortak kullanır; ekrana hiçbir şey çizmez.
 (function (g) {
+const KAT = g.KATALOG || require('./katalog.js');
 const K = Object.keys;
 const EL = {
   ates:    { ad: 'Ateş',    c: '#d63a24', c2: '#ffb13b', guc: 'Alev izi', ac: 'Rakip geçtiğin yerde yanar, kilidi aşınır.' },
@@ -28,6 +29,12 @@ const TUR = {
   sigin:  { ad:'sığın',  hayvan:'Geyik',      ex:'catal',  deri:'kurk',  st:[.95,1.05,.9,1.25] },
   uyuz:   { ad:'çayan',  hayvan:'Akrep',      ex:'kiskac', deri:'zirh',  st:[1.05,.85,1.15,.9] },
   ejder:  { ad:'ejder',  hayvan:'Ejderha',    ex:'zar',    deri:'pul',   st:[1.2,1.05,.95,.8] },
+  mamut:  { ad:'mamut',  hayvan:'Mamut',      ex:'',       deri:'kurk',  st:[1.25,.65,1.2,.9] },
+  timsah: { ad:'timsah', hayvan:'Timsah',     ex:'',       deri:'pul',   st:[1.2,.85,1.1,.85] },
+  at:     { ad:'at',     hayvan:'Kâbus atı',  ex:'',       deri:'kurk',  st:[1,1.35,.75,.9] },
+  orumcek:{ ad:'örümcek',hayvan:'Örümcek',    ex:'',       deri:'kurk',  st:[1.05,1.2,.85,.9] },
+  yarasa: { ad:'yarasa', hayvan:'Yarasa',     ex:'',       deri:'kurk',  st:[1.05,1.35,.7,.9] },
+  ahtapot:{ ad:'ahtapot',hayvan:'Ahtapot',    ex:'',       deri:'cilt',  st:[.95,.9,1,1.15] },
   // görünmeyen âlemden gelenler
   azrail: { ad:'azrail', hayvan:'Can alıcı',  ex:'tirpan', deri:'kemik', st:[1.3,1,.75,.95], ruh:1 },
   seraf:  { ad:'seraf',  hayvan:'Altı kanatlı melek', ex:'altikanat', deri:'altin', st:[.95,1.15,.95,.95], ruh:1 },
@@ -41,19 +48,20 @@ const PARCA = {
   kol:{ad:'Kol',yok:1,boy:1}, pence:{ad:'Pençe',boy:1}, sirt:{ad:'Sırt',yok:1,boy:1}, kuyruk:{ad:'Kuyruk',yok:1,boy:1}, deri:{ad:'Deri'}, aura:{ad:'Aura',yok:1}
 };
 const VAR = { boru:'dis sirt', evren:'dis sirt', tugrul:'kanat', boga:'boynuz', bag:'sirt', pars:'dis', sigin:'boynuz', uyuz:'kol', ejder:'dis boynuz kanat sirt',
-  azrail:'dis kol', seraf:'kanat kol boynuz', ofan:'aura', ifrit:'dis boynuz kol aura', karakura:'dis kol aura' };
+  azrail:'dis kol', seraf:'kanat kol boynuz', ofan:'aura', ifrit:'dis boynuz kol aura', karakura:'dis kol aura', mamut:'dis', timsah:'dis sirt', at:'sirt', orumcek:'dis', yarasa:'dis kanat', ahtapot:'kol' };
 // hangi parça hangi özelliği taşır
 const PO = { 'sirt.boru':'yele','sirt.evren':'yelpaze','kanat.tugrul':'kanat','boynuz.boga':'boynuz','sirt.bag':'kabuk','dis.pars':'dis','boynuz.sigin':'catal','kol.uyuz':'kiskac',
-  'kanat.ejder':'zar','kol.azrail':'tirpan','kanat.seraf':'altikanat','aura.ofan':'halka','aura.ifrit':'alaz','aura.karakura':'kabus' };
+  'kanat.ejder':'zar','kol.azrail':'tirpan','kanat.seraf':'altikanat','aura.ofan':'halka','aura.ifrit':'alaz','aura.karakura':'kabus',
+  'dis.mamut':'boynuz','dis.timsah':'dis','sirt.timsah':'kabuk','sirt.at':'yele','dis.orumcek':'kiskac','kanat.yarasa':'zar','dis.yarasa':'kiskac','kol.ahtapot':'kiskac' };
 const PAD = { // parçanın görünen adı
-  goz:{boru:'Kurt gözü',evren:'Yılan gözü',tugrul:'Kartal gözü',boga:'Boğa gözü',bag:'Kaplumbağa gözü',pars:'Kaplan gözü',sigin:'Geyik gözü',uyuz:'Sekiz göz',ejder:'Ejder gözü',azrail:'Ölü ateşi',seraf:'Işık gözü',ofan:'Bin göz',ifrit:'Kor göz',karakura:'Kör göz'},
-  dis:{boru:'Kurt dişi',evren:'Zehir dişi',pars:'Kılıç diş',ejder:'Ejder dişi',azrail:'Kurukafa dişi',ifrit:'İfrit azısı',karakura:'İğne diş'},
-  boynuz:{boga:'Boğa boynuzu',sigin:'Dal boynuz',ejder:'Ejder boynuzu',seraf:'Hale',ifrit:'Koç boynuzu'}, kanat:{tugrul:'Kartal kanadı',ejder:'Zar kanat',seraf:'Altı kanat'},
-  kol:{uyuz:'Kıskaç',azrail:'Tırpanlı kol',seraf:'Zırhlı kol',ifrit:'İfrit kolu',karakura:'Uzun kol'}, sirt:{boru:'Yele',evren:'Boyun yelesi',bag:'Kabuk',ejder:'Sırt dikeni'},
+  goz:{boru:'Kurt gözü',evren:'Yılan gözü',tugrul:'Kartal gözü',boga:'Boğa gözü',bag:'Kaplumbağa gözü',pars:'Kaplan gözü',sigin:'Geyik gözü',uyuz:'Sekiz göz',ejder:'Ejder gözü',azrail:'Ölü ateşi',seraf:'Işık gözü',ofan:'Bin göz',ifrit:'Kor göz',karakura:'Kör göz',mamut:'Fil gözü',timsah:'Timsah gözü',at:'At gözü',orumcek:'Örümcek gözü',yarasa:'Yarasa gözü',ahtapot:'Ahtapot gözü'},
+  dis:{boru:'Kurt dişi',evren:'Zehir dişi',pars:'Kılıç diş',ejder:'Ejder dişi',azrail:'Kurukafa dişi',ifrit:'İfrit azısı',karakura:'İğne diş',mamut:'Fil dişi',timsah:'Timsah dişi',orumcek:'Zehir kancası',yarasa:'Kan dişi'},
+  boynuz:{boga:'Boğa boynuzu',sigin:'Dal boynuz',ejder:'Ejder boynuzu',seraf:'Hale',ifrit:'Koç boynuzu'}, kanat:{tugrul:'Kartal kanadı',ejder:'Zar kanat',seraf:'Altı kanat',yarasa:'Yarasa kanadı'},
+  kol:{uyuz:'Kıskaç',azrail:'Tırpanlı kol',seraf:'Zırhlı kol',ifrit:'İfrit kolu',karakura:'Uzun kol',ahtapot:'Dokunaç'}, sirt:{boru:'Yele',evren:'Boyun yelesi',bag:'Kabuk',ejder:'Sırt dikeni',timsah:'Sırt levhası',at:'At yelesi'},
   aura:{ofan:'Gözlü çark',ifrit:'Alaz',karakura:'Kâbus dumanı'}, deri:{kurk:'Kürk',pul:'Pul',tuy:'Tüy',zirh:'Kitin zırh',kemik:'Kemik',altin:'Altın zırh',tas:'Kor taş',cilt:'Buruşuk cilt'}
 };
 const parcaAd = (k, v) => !v ? 'Yok' : PAD[k] && PAD[k][v] || TUR[v].hayvan;
-const ozler = b => K(PARCA).map(k => PO[k + '.' + b.p[k]]).filter(Boolean);
+const ozler = b => [...new Set(K(PARCA).map(k => PO[k + '.' + b.p[k]]).filter(Boolean))];
 const OZ = {
   yele:   { ad:'Yele',          ac:'Ruh göstergesi %20 hızlı dolar' },
   yelpaze:{ ad:'Boyun yelesi',  ac:'Yönlendirme %22 güçlenir' },
@@ -94,9 +102,11 @@ function dogur(tur, el, toplam, r = Math.random) {
   const t = TUR[tur], s = t.st.map(v => v * (.92 + r() * .16)), n = s.reduce((a, b) => a + b, 0);
   const p = {}, v = VAR[tur].split(' '); K(PARCA).forEach(k => { p[k] = PARCA[k].yok && k !== 'kuyruk' && !v.includes(k) ? null : tur; }); p.deri = t.deri;
   const b = { id: yeniId(), nesil: 1, p, boy: {}, renk: [el, el], el: [el], mu: [], soy: null, st: s.map(v => Math.round(v / n * toplam)) };
-  b.ex = ozler(b);
-  b.ad = adla(b); return b;
+  b.ex = ozler(b); b.ad = adla(b); return b;
 }
+// katalogdaki 150 türden biri
+const tur = ad => KAT.find(k => k.ad === ad);
+function turden(k, toplam, r = Math.random) { const b = dogur(k.t, k.el, toplam, r); Object.assign(b.p, k.p); b.renk = [...k.renk]; b.oran = { ...k.oran }; b.ton = [...k.ton]; b.desen = k.desen; b.no = k.no; b.ex = ozler(b); b.ad = k.ad; return b; }
 // a: ana canavar, b: alınan canavar. sc.p[parça]: 'a' | 'b' | 'yok', sc.boy[parça]: 0.75-1.4, sc.renk: [ana, vurgu], sc.el: 'a' | 'b' (hangi ruh gücü önde)
 // Seçilmeyen parçalar rastgele gelir; rakipler hep böyle yapar.
 function secenek(a, b, r = Math.random) { // rastgele, geçerli bir füzyon planı
@@ -109,7 +119,8 @@ function birlestir(a, b, sc = {}, r = Math.random, sans = .34) {
   K(PARCA).forEach(k => { c.p[k] = P[k] === 'yok' && PARCA[k].yok ? null : (P[k] === 'b' ? b : a).p[k]; const o = (P[k] === 'b' ? b : a).boy[k] || 1, y = (sc.boy || {})[k]; const n = y || o; if (PARCA[k].boy && n !== 1) c.boy[k] = Math.max(.7, Math.min(1.5, n)); });
   const once = (sc.el || R.el) === 'b' ? [b, a] : [a, b];
   c.el = [...new Set([once[0].el[0], once[1].el[0], once[0].el[1], once[1].el[1]].filter(Boolean))].slice(0, 2);
-  c.ex = ozler(c);
+  c.ex = ozler(c); const go = P.govde === 'b' ? b : a, ba = P.bas === 'b' ? b : a, re = c.renk[0] === a.renk[0] ? a : b;
+  c.oran = { ...(go.oran || {}) }; if (ba.oran) c.oran.k = ba.oran.k; c.ton = re.ton; c.desen = (P.deri === 'b' ? b : a).desen;
   c.mu = [...new Set([...a.mu, ...b.mu])];
   let yeni = null;
   const kalan = K(MU).filter(m => !c.mu.includes(m));
@@ -126,23 +137,23 @@ function birlestir(a, b, sc = {}, r = Math.random, sans = .34) {
 }
 
 const RAKIP = [
-  { ad:'Tosun Arıkan',  yer:'Çömlek Ovası',  renk:'#b8552e', us:.35, tur:'boga',  el:'toprak',  soz:'Benim boğam kıpırdamaz. Sen kıpırdarsın.' },
-  { ad:'Yelda Sarp',    yer:'Uçurtma Burnu', renk:'#2f8f74', us:.42, tur:'tugrul',el:'ruzgar',  soz:'Yukarıdan bakınca hepiniz aynısınız.' },
-  { ad:'Kaya Demirel',  yer:'Taşocağı',      renk:'#6d5a48', us:.45, tur:'bag',   el:'toprak',  soz:'Acelem yok. Durmanı bekleyeceğim.' },
-  { ad:'Mira Göl',      yer:'Sazlık Köy',    renk:'#1c6fc4', us:.5,  tur:'evren', el:'su',      soz:'Su yolunu bulur. Canavarını da bulacak.' },
-  { ad:'Rüzgar Tekin',  yer:'Değirmenler',   renk:'#d0921b', us:.55, tur:'ofan',  el:'isik',    soz:'Güzel canavar. Bende daha güzel durur.' },
-  { ad:'Buse Karaca',   yer:'Kızıl Vadi',    renk:'#c22f3f', us:.6,  tur:'ifrit', el:'ates',    soz:'Üç vuruş. Dördüncüye kalmazsın.' },
-  { ad:'Alp Ayaz',      yer:'Kırağı Geçidi', renk:'#4c9cc4', us:.66, tur:'boru',  el:'buz',     soz:'Sürüm her yenilgiden sonra büyüdü.' },
-  { ad:'Çağrı Şimşek',  yer:'Bakır Kule',    renk:'#c9a400', us:.72, tur:'seraf', el:'yildirim',soz:'Göz kırparsan kaçırırsın.' },
-  { ad:'Suskun',        yer:'Sessiz Çember', renk:'#5b4a75', us:.76, tur:'karakura',el:'golge',   soz:'...', cember:1 },
-  { ad:'Vera Sönmez',   yer:'Sessiz Çember', renk:'#8c3b67', us:.82, tur:'azrail',el:'golge',   soz:'Çember, canavarları hak edene verir.', cember:1 },
-  { ad:'Usta Baran',    yer:'Sessiz Çember', renk:'#33283f', us:.9,  tur:'ejder', el:'ates',    soz:'Hepsi tek canavarda birleşecek. Seninki de.', cember:1 }
+  { ad:'Tosun Arıkan',  yer:'Çömlek Ovası',  renk:'#b8552e', us:.35, tur:'Kayaboğa',  soz:'Benim boğam kıpırdamaz. Sen kıpırdarsın.' },
+  { ad:'Yelda Sarp',    yer:'Uçurtma Burnu', renk:'#2f8f74', us:.42, tur:'Yeltuğrul',  soz:'Yukarıdan bakınca hepiniz aynısınız.' },
+  { ad:'Kaya Demirel',  yer:'Taşocağı',      renk:'#6d5a48', us:.45, tur:'Ada Taşıyan',  soz:'Acelem yok. Durmanı bekleyeceğim.' },
+  { ad:'Mira Göl',      yer:'Sazlık Köy',    renk:'#1c6fc4', us:.5,  tur:'Irmakevren',      soz:'Su yolunu bulur. Canavarını da bulacak.' },
+  { ad:'Rüzgar Tekin',  yer:'Değirmenler',   renk:'#d0921b', us:.55, tur:'Işınofan',    soz:'Güzel canavar. Bende daha güzel durur.' },
+  { ad:'Buse Karaca',   yer:'Kızıl Vadi',    renk:'#c22f3f', us:.6,  tur:'Alazifrit',    soz:'Üç vuruş. Dördüncüye kalmazsın.' },
+  { ad:'Alp Ayaz',      yer:'Kırağı Geçidi', renk:'#4c9cc4', us:.66, tur:'Ayazbörü',     soz:'Sürüm her yenilgiden sonra büyüdü.' },
+  { ad:'Çağrı Şimşek',  yer:'Bakır Kule',    renk:'#c9a400', us:.72, tur:'Savaş Meleği',soz:'Göz kırparsan kaçırırsın.' },
+  { ad:'Suskun',        yer:'Sessiz Çember', renk:'#5b4a75', us:.76, tur:'Gecekarakura',   soz:'...', cember:1 },
+  { ad:'Vera Sönmez',   yer:'Sessiz Çember', renk:'#8c3b67', us:.82, tur:'Kızıl Tırpan',   soz:'Çember, canavarları hak edene verir.', cember:1 },
+  { ad:'Usta Baran',    yer:'Sessiz Çember', renk:'#33283f', us:.9,  tur:'Alazejder',    soz:'Hepsi tek canavarda birleşecek. Seninki de.', cember:1 }
 ];
 function yeniDiyar(r = Math.random) {
-  return { gun: 1, haber: [], rakip: RAKIP.map((t, i) => ({ i, g: 0, m: 0, b: dogur(t.tur, t.el, 176 + i * 9, r) })) };
+  return { gun: 1, haber: [], rakip: RAKIP.map((t, i) => ({ i, g: 0, m: 0, b: turden(tur(t.tur), 176 + i * 9, r) })) };
 }
 const orta = d => { const s = d.rakip.map(x => top(x.b)).sort((a, b) => a - b); return s[s.length >> 1]; };
-const yabani = (d, r, kat = .84) => dogur(sec(K(TUR), r), sec(K(EL), r), (172 + d.gun * 2) * (kat + r() * .2), r);
+const yabani = (d, r, kat = .84) => turden(sec(KAT, r), (172 + d.gun * 2) * (kat + r() * .2), r);
 function yaz(d, h) { d.haber.unshift({ gun: d.gun, ...h }); d.haber.length = Math.min(d.haber.length, 40); }
 
 // Rakiplerin birbiriyle ya da yabani canavarla karşılaşması. Oyuncu gerekmez.
@@ -164,6 +175,6 @@ function diyarAdimi(d, r = Math.random, haric = -1, hedef = 0) {
   k.b = c; k.g++; y.m++; y.b = yabani(d, r);
   return k;
 }
-g.V = { PARCA, parcaAd, ozler, secenek, EL, KARMA, TUR, OZ, MU, STAT, RAKIP, top, dogur, birlestir, yeniDiyar, diyarAdimi, yabani, orta, yaz, adla, sec };
+g.V = { KAT, tur, turden, PARCA, parcaAd, ozler, secenek, EL, KARMA, TUR, OZ, MU, STAT, RAKIP, top, dogur, birlestir, yeniDiyar, diyarAdimi, yabani, orta, yaz, adla, sec };
 if (typeof module !== 'undefined') module.exports = g.V;
 })(typeof window !== 'undefined' ? window : globalThis);

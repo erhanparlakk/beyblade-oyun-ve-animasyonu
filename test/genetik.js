@@ -12,3 +12,6 @@ for(const gun of [20,60,150,400]){let mn=0,md=0,mx=0,ns=0;for(let t=0;t<200;t++)
 // 3) oyuncu her gün bir maç (%65 kazanır), diyar günde 2 adım
 {let o=0,md=0,mx=0;for(let t=0;t<200;t++){const d=V.yeniDiyar();let p=V.dogur('boru','ates',190);for(let i=0;i<40;i++){for(let q=0;q<3;q++)V.diyarAdimi(d,Math.random,-1,V.top(p));const r=d.rakip.slice().sort((a,b)=>Math.abs(V.top(a.b)-V.top(p))-Math.abs(V.top(b.b)-V.top(p)))[0];if(Math.random()<.65){p=V.birlestir(p,r.b);r.b=V.yabani(d,Math.random)}else r.b=V.birlestir(r.b,p)}
  const s=d.rakip.map(x=>V.top(x.b)).sort((a,b)=>a-b);o+=V.top(p);md+=s[5];mx+=s[10]}console.log('40 maç sonra oyuncu',o/200|0,'orta',md/200|0,'en güçlü',mx/200|0)}
+
+// 4) 150 tür: sayı, benzersiz ad, geçerli parçalar, benzersiz parça bileşimi
+{const L=V.KAT;A.equal(L.length,150);A.equal(new Set(L.map(k=>k.ad)).size,150);A.equal(new Set(L.map(k=>JSON.stringify([k.t,k.p,k.renk]))).size,150);for(const k of L){A(V.TUR[k.t],k.ad);A(V.EL[k.renk[0]]&&V.EL[k.renk[1]],k.ad);const b=V.turden(k,180);for(const q in V.PARCA){A(b.p[q]===null?V.PARCA[q].yok:(q==='deri'||V.TUR[b.p[q]]),k.ad+' '+q);A(!V.parcaAd(q,b.p[q]).includes('undefined'))}V.birlestir(b,V.turden(L[(k.no*7)%150],200))}const s={};L.forEach(k=>s[k.t]=(s[k.t]||0)+1);console.log('150 tür geçerli, yapı başına',JSON.stringify(s))}

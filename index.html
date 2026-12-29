@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kutsal Girdap</title>
+<meta name="claude:search" content="Telefon için dikey ekranlı topaç dövüş oyunu. Topacını yönlendir, rakibin kutsal canavarını al, parça parça seçerek kendi canavarınla birleştir. Rakipler de senden bağımsız füzyon yapıp gelişir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d110a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Rakkas&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+</head>
+<body>
+<main id="tel">
+  <canvas id="tuval"></canvas>
+
+  <section id="yukle" class="ekran"><h1>Kutsal Girdap</h1><p>Canavarlar uyanıyor</p></section>
+
+  <section id="giris" class="ekran" hidden>
+    <header><h1>Kutsal Girdap</h1><p>Topacına bir kutsal canavar mühürle.</p></header>
+    <div class="panel"><div id="secim" class="ucSec"></div><div id="secAc"></div><button id="bSec" class="ana">Bununla başla</button></div>
+  </section>
+
+  <section id="ana" class="ekran" hidden>
+    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button></header>
+    <div id="haberSerit" role="status"></div>
+    <div class="panel"><nav id="sekme"><button data-s="arena">Arena</button><button data-s="canavar">Canavarlar</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button></nav><div id="icerik"></div></div>
+  </section>
+
+  <section id="rakipE" class="ekran" hidden><header class="ust"><div><h2 id="rAd"></h2><p id="rAlt"></p></div><button class="kare geri" aria-label="Geri">‹</button></header><div class="panel" id="rIc"></div></section>
+
+  <section id="fuzyon" class="ekran" hidden>
+    <header class="ust"><div><h2 id="fAd"></h2><p id="fAlt"></p></div><button class="kare geri" aria-label="Geri">‹</button></header>
+    <div class="panel"><div id="fParca" class="cip"></div><div id="fSec"></div><div class="iki"><button id="fZar">Karıştır</button><button id="fYap" class="ana">Birleştir</button></div></div>
+  </section>
+
+  <section id="sonuc" class="ekran" hidden><header class="orta"><p id="sUst"></p><h1 id="sBas"></h1></header><div class="panel" id="sIc"></div></section>
+
+  <section id="savas" class="ekran" hidden>
+    <div class="hud"><div class="oy"><b id="hAd1"></b><span class="bar"><i id="sp1"></i></span><span class="bar ince"><i id="kl1"></i></span><span class="puan" id="s1"></span></div><div class="oy sag"><b id="hAd2"></b><span class="bar"><i id="sp2"></i></span><span class="bar ince"><i id="kl2"></i></span><span class="puan" id="s2"></span></div></div>
+    <div id="mesaj" role="status"></div>
+    <div id="kumanda"><div id="joy"><div id="joyt"><div id="joyk"></div></div><span>Sürükle</span></div>
+      <div class="dug"><button id="bRuh"><span>Ruh</span></button><button id="bSiper"><span>Siper</span></button><button id="bAtil"><span>Atıl</span></button></div><span class="bar enerji"><i id="en"></i></span><small id="hEl"></small></div>
+    <div id="atis" hidden><p>İşaret altın çizgideyken dokun</p><div class="olcer"><b></b><div id="igne"><i></i></div></div></div>
+  </section>
+  <div id="flas"></div>
+  <div id="dik"><p>Telefonu dik tut.</p></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/katalog.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/doku.js"></script>
+<script src="js/canavar.js"></script>
+<script src="js/sahne.js"></script>
+<script src="js/savas.js"></script>
+<script src="js/ana.js"></script>
+</body>
+</html>

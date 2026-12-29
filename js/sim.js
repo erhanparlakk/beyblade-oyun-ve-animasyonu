@@ -3,12 +3,14 @@
 const R = 10, RC = 1.9, cl = (x, a, b) => Math.max(a, Math.min(b, x)), hyp = Math.hypot;
 const UC = .27, DIS0 = .38, DIS1 = .66; // cep açıları (kuzeyden): uçurum ve iki dış cep
 function topac(b, x, z, oyuncu) { return { b, x, z, vx: 0, vz: 0, r: .95, oyuncu, spin: 100, kilit: 100, en: 100, ruh: b.mu.includes('ucgoz') ? 50 : 0, atilT: 0, atilCd: 0, siper: 0, siperT: 0, ray: 0, rayCd: 1, rayY: 1, et: {}, izler: [], son: 9, giris: { x: 0, z: 0, siper: false }, aiT: 0, yatik: 0 }; }
+// denge payları: gövde ve ruh gücü başına vuruş çarpanı. Tablo henüz boş, ayar yapılmadı
+const DENGE = {/*D*/};
 function kurSim(b1, b2, r = Math.random) {
   const a = topac(b1, 0, 6.2, true), c = topac(b2, 0, -5, false), s = { a, c, t: 0, olay: [], bitti: null, r };
   const pw = (x, y, e) => Math.pow(x / y, e);
   [[a, c], [c, a]].forEach(([p, o]) => { const P = p.b.st, O = o.b.st, oz = k => p.b.ex.includes(k), mu = k => p.b.mu.includes(k), T1 = V.top(p.b), T2 = V.top(o.b);
-    p.vur = pw(P[0] / T1, O[2] / T2, .62) * pw(T1, T2, .75) * (oz('boynuz') ? 1.08 : 1); p.kir = oz('dis') ? 1.15 : 1; p.kor = oz('kabuk') ? .82 : 1;
-    p.hiz = pw(P[1] / T1, .25, .55) * pw(T1, T2, .25); p.yon = oz('yelpaze') ? 1.22 : 1; p.azal = pw(.25, P[3] / T1, .8) * pw(T2, T1, .4) * (oz('catal') ? .76 : 1);
+    p.vur = pw(P[0] / T1, O[2] / T2, .62) * pw(T1, T2, .75) * (oz('boynuz') ? 1.08 : 1) * (DENGE[p.b.p.govde] || 1) * p.b.el.reduce((k, e) => k * (DENGE[e] || 1), 1); p.kir = oz('dis') ? 1.15 : 1; p.kor = oz('kabuk') ? .82 : 1;
+    p.hiz = pw(P[1] / T1, .25, .7) * pw(T1, T2, .25); p.yon = oz('yelpaze') ? 1.22 : 1; p.azal = pw(.25, P[3] / T1, .8) * pw(T2, T1, .4) * (oz('catal') ? .76 : 1);
     p.atilE = 34 * (oz('kanat') ? .7 : 1); p.enH = 21 * (mu('cifte') ? 1.25 : 1); p.ruhH = oz('yele') ? 1.2 : 1; p.kis = oz('kiskac'); p.tir = oz('tirpan'); p.can = oz('altikanat'); p.goz = oz('halka'); p.alz = oz('alaz'); p.zar = oz('zar'); if (o.b.ex.includes('kabus')) p.yon *= .86; p.m = mu('dev') ? 1.35 : 1; p.sure = mu('tac') ? 1.2 : 1; });
   return s;
 }
@@ -86,6 +88,6 @@ function yz(s, p, o, us, dt) {
   if (d < 7 && d > 2.2 && p.en > 45 && s.r() < .16 + us * .5) atil(s, p);
   if (p.ruh >= 100 && s.r() < .15 + us * .5) ruhKullan(s, p, o);
 }
-g.Sim = { kurSim, firlat, adim, atil, ruhKullan, yz, R, UC, DIS0, DIS1 };
+g.Sim = { DENGE, kurSim, firlat, adim, atil, ruhKullan, yz, R, UC, DIS0, DIS1 };
 if (typeof module !== 'undefined') module.exports = g.Sim;
 })(typeof window !== 'undefined' ? window : globalThis);
