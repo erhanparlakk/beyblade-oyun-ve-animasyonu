@@ -2,8 +2,8 @@
 (function (g) {
 const $ = id => document.getElementById(id), { vit, resim } = Sahne, E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let D = null, ekran = '', sekme = 'canavar', F = null, ganimet = null;
-const EKR = ['yukle', 'giris', 'ana', 'rakipE', 'fuzyon', 'sonuc', 'savas', 'dunya', 'arenaE', 'atolyeE', 'maceraE'];
-function ac(e) { ekran = e; EKR.forEach(k => { $(k).hidden = k !== e; }); if (e !== 'savas') { Savas.birak(); Sahne.sec(e === 'dunya' ? (Dunya.hazir ? 'dunya' : null) : 'vitrin'); } requestAnimationFrame(yerlesim); }
+const EKR = ['yukle', 'giris', 'ana', 'rakipE', 'fuzyon', 'sonuc', 'savas', 'dunya', 'arenaE', 'atolyeE', 'maceraE', 'dokumE'];
+function ac(e) { ekran = e; vit.boAz = e === 'dokumE' ? .12 : .25; EKR.forEach(k => { $(k).hidden = k !== e; }); if (e !== 'savas') { Savas.birak(); Sahne.sec(e === 'dunya' ? (Dunya.hazir ? 'dunya' : null) : 'vitrin'); } requestAnimationFrame(yerlesim); }
 function yerlesim() { const k = $(ekran); if (!k || ekran === 'savas' || ekran === 'dunya') return; const p = k.querySelector('.panel'), u = k.querySelector('header'); if (!p) return; const T = $('tel').getBoundingClientRect(); vit.altPay = (T.bottom - p.getBoundingClientRect().top) / T.height; vit.ustPay = Math.min(.24, (u.getBoundingClientRect().bottom - T.top + 4) / T.height); }
 addEventListener('resize', () => setTimeout(yerlesim, 50));
 const aktif = () => D.depo.find(b => b.id === D.aktif) || D.depo[0];
