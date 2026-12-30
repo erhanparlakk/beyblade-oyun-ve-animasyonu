@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id), P = Parca, O = () => g.Oyun, D = ()
 const YUV = ['disli', 'hazne', 'topuz', 'govde'], BASB = ['kalkis', 'tuy'];
 // ---- kayıt ----
 function tamamla(d) { d.oz = d.oz || {}; d.bec = d.bec || BASB.slice(); d.say = d.say || {}; d.dost = d.dost || {}; d.ekip = d.ekip || []; d.kule = d.kule || { en: 0, k: 1 }; d.talim = d.talim || { en: 0 }; return d; }
-const say = k => { const d = D(); d.say[k] = (d.say[k] || 0) + 1; };
+const say = k => { const d = D(); d.say[k] = (d.say[k] || 0) + 1; if (g.Yan && d.yan) Yan.sayildi(k); };
 const ozVer = (b, n) => { const d = D(), e = b.el[0]; d.oz[e] = (d.oz[e] || 0) + n; return `${n} ${V.EL[e].ad.toLocaleLowerCase('tr')} özü`; };
 function beceriVer() { const L = Object.keys(P.BECERI).filter(k => !D().bec.includes(k)); if (!L.length) return ''; const k = rs(L); D().bec.push(k); return `Yeni beceri: ${P.BECERI[k].ad}. ${P.BECERI[k].ac}.`; }
 const parcaVer = (sv, kay, en = 1) => { let p, i = 0; do p = P.ganimet(sv, kay); while (P.PARCA[p.t].s < en && ++i < 200); D().parca.push(p); return p; };
@@ -20,7 +20,7 @@ function ekip() { const A = adaylar(), L = D().ekip.map(i => A.find(a => a.id ==
 // Aynı anda dövüşen takımda yanına çıkacak n kişi. Kadron yetmezse tanıdık biri gelir.
 function yoldas(n) { const me = O().aktif(), L = ekip().filter(a => a.b.id !== me.id).slice(0, n).map(a => ({ b: a.b, t: a.t, ad: a.ad })); for (const i of [0, 1, 3]) if (L.length < n && !L.some(a => a.ad === V.RAKIP[i].ad)) { const r = D().d.rakip[i]; L.push({ b: V.top(r.b) < gc() * .8 ? V.turden(V.tur(V.RAKIP[i].tur), gc() * .86) : r.b, t: Yol.rakipTakim(i), ad: V.RAKIP[i].ad }); } return L; }
 // ---- ortak ekran parçaları ----
-let geri = null; function ekran(ad, alt, h, gr) { O().ac('maceraE'); O().vit.son = null; $('maAd').textContent = ad; $('maAlt').textContent = alt; $('maIc').innerHTML = h; $('maIc').scrollTop = 0; geri = gr || (() => O().ana('macera')); requestAnimationFrame(O().yerlesim); }
+let geri = null; function ekran(ad, alt, h, gr) { O().ac('maceraE'); $('maceraE').classList.toggle('kyf', ad === 'Kıyafet'); O().vit.son = null; $('maIc').onchange = null; $('maAd').textContent = ad; $('maAlt').textContent = alt; $('maIc').innerHTML = h; $('maIc').scrollTop = 0; geri = gr || (() => O().ana('macera')); requestAnimationFrame(O().yerlesim); }
 $('maGeri').onclick = () => { Se.bas(); geri && geri(); };
 function sonuc(ust, bas, h, dn, dug = 'Devam') { O().ac('sonuc'); O().vit.son = null; O().vit.goster(O().aktif()); $('sUst').textContent = ust; $('sBas').textContent = bas; $('sIc').innerHTML = `${h}<button class="ana" id="bSak" style="flex:none">${dug}</button>`; $('bSak').onclick = dn; O().kaydet(); }
 const oda = i => Math.max(0, Math.min(6, i));

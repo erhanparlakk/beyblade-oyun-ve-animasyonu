@@ -4,12 +4,12 @@ const $ = id => document.getElementById(id), P = Parca, O = () => g.Oyun, D = ()
 const S = 'Cıva Selin', K = 'Kantar Muzaffer', N = 'Dikiş Nermin', KB = 'Örs Kubat', KM = 'Örs Kumru', F = 'Taçlı Vefa';
 // Üyeler: tür, kaplama ve kılık
 const UYE = {
-  [S]: { tur: 'Fırtınazar', kap: ['yildirim', 'pençe'], o: { tip: 'kadin', renk: '#1d4a66', ic: '#8fa9b8', sac: '#d8dce0' }, ac: 'Hızlı girer, hızlı çıkar. Atılış vuruşlarını peş peşe dizer.' },
-  [K]: { tur: 'Taşhortum', kap: ['toprak', 'perçin'], o: { renk: '#6a3a14', ic: '#a8875a', sac: '#2a1a12' }, ac: 'Ağırdır, yerinden oynamaz. Seni kenara iter.' },
-  [N]: { tur: 'Kanlıağ', kap: ['golge', 'burgu'], o: { tip: 'kadin', renk: '#234a2c', ic: '#1c2620', sac: '#1c1412' }, ac: 'Uzun dövüşür. Dönüşünü azar azar çalar.' },
-  [KB]: { tur: 'Lavçene', kap: ['ates', 'perçin'], o: { renk: '#3c2358', ic: '#5a2a20', sac: '#5a3a22' }, ac: 'Önce o vurur.' },
-  [KM]: { tur: 'Buzçene', kap: ['buz', 'perçin'], o: { tip: 'kadin', renk: '#3c2358', ic: '#24485a', sac: '#5a3a22' }, ac: 'Kardeşinin vurduğu yere vurur.' },
-  [F]: { tur: 'Kemik Kral', kap: ['isik', 'gunes'], o: { tip: 'yasli', renk: '#7a1230', ic: '#1c1a22', sac: '#c8c2b8' }, ac: 'Beş topacın dişlisini tek topaçta eritmiş.' }
+  [S]: { tur: 'Fırtınazar', kap: ['yildirim', 'pençe'], o: { tip: 'kadin', renk: '#1d4a66', ic: '#8fa9b8', sac: '#d8dce0', boy: 'kisa', desen: 'dalga', ic2: '#1d4a66', pant: '#1c2a36', maske: 1, maskeR: '#1d4a66', kusak: 'kemer', kusakR: '#1c1a1e' }, ac: 'Hızlı girer, hızlı çıkar. Atılış vuruşlarını peş peşe dizer.' },
+  [K]: { tur: 'Taşhortum', kap: ['toprak', 'perçin'], o: { renk: '#6a3a14', ic: '#a8875a', sac: '#2a1a12', boy: 'orta', desen: 'zirh', ic2: '#8a6a4a', omuz: 'metal', omuzR: '#7a5a3a', bas: 'migfer', basR: '#7a6a5a', basR2: '#5a3a1a', kusak: 'kemer', kusakR: '#2a1a12' }, ac: 'Ağırdır, yerinden oynamaz. Seni kenara iter.' },
+  [N]: { tur: 'Kanlıağ', kap: ['golge', 'burgu'], o: { tip: 'kadin', renk: '#234a2c', ic: '#1c2620', sac: '#1c1412', desen: 'baklava', ic2: '#5a9a4a', bas: 'kapuson', basR: '#234a2c', kusak: 'kusak', kusakR: '#5a9a4a' }, ac: 'Uzun dövüşür. Dönüşünü azar azar çalar.' },
+  [KB]: { tur: 'Lavçene', kap: ['ates', 'perçin'], o: { renk: '#3c2358', pelerin: 'kisa', ic: '#5a2a20', ic2: '#ff7a2a', sac: '#5a3a22', boy: 'kisa', desen: 'yarim', bas: 'bag', basR: '#ff7a2a', omuz: 'deri', omuzR: '#3a1a1a', pant: '#1c1a1e', kusak: 'kemer', kusakR: '#1c1a1e' }, ac: 'Önce o vurur.' },
+  [KM]: { tur: 'Buzçene', kap: ['buz', 'perçin'], o: { tip: 'kadin', renk: '#3c2358', pelerin: 'kisa', ic: '#24485a', ic2: '#9fe0ff', sac: '#5a3a22', boy: 'kisa', desen: 'yarim', bas: 'bag', basR: '#9fe0ff', omuz: 'deri', omuzR: '#1a2a3a', pant: '#1c1a1e', kusak: 'kemer', kusakR: '#1c1a1e' }, ac: 'Kardeşinin vurduğu yere vurur.' },
+  [F]: { tur: 'Kemik Kral', kap: ['isik', 'gunes'], o: { tip: 'yasli', renk: '#7a1230', ic: '#1c1a22', ic2: '#a8442a', sac: '#c8c2b8', desen: 'zirh', bas: 'tac', basR: '#8a4a2a', basR2: '#ff2d6a', omuz: 'metal', omuzR: '#5a3426', kusak: 'kusak', kusakR: '#7a1230' }, ac: 'Beş topacın dişlisini tek topaçta eritmiş.' }
 };
 // Ocaklar: mu = gereken uyanık şehir, kadro = rakip takım, ben = yanında kaç kişi
 const OCAK = [

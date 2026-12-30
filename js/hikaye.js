@@ -30,7 +30,18 @@ const KISI = {
   kaya:   { ad: 'Kaya Demirel', s: 3, renk: '#6d5a48', bos: 'Taş bekler. Ben de beklerim.' },
   cagri:  { ad: 'Çağrı Şimşek', s: 4, renk: '#a58a1c', bos: 'Kulenin tepesi rüzgârlı. Şapkanı tut.' },
   alp:    { ad: 'Alp Ayaz', s: 5, renk: '#5f8fae', bos: 'Sürüyü saydım. Hepsi burada.' },
-  suskun: { ad: 'Suskun', s: 6, renk: '#4c4063', bos: '...' }
+  suskun: { ad: 'Suskun', s: 6, renk: '#4c4063', bos: '...' },
+  // Yan görev verenler ve arenanın önünde duranlar. p: şehir ortasından yön farkı
+  zeynep: { ad: 'Zeynep Terzi', s: 0, p: -.75, bos: 'Düğmen sağlam. Bak, bakmasan da sağlam.' },
+  cemil:  { ad: 'Cemil Kanat', s: 1, p: -.75, bos: 'Uçurtma şimdi hangi ağaçta, onu düşünüyorum.' },
+  hacer:  { ad: 'Kayıkçı Hacer', s: 2, p: -.75, bos: 'Karşıya geçirirdim ama karşısı da buraya benziyor.' },
+  dursun: { ad: 'Dursun Dayı', s: 3, p: -.75, bos: 'Emekli oldum. Bugün üçüncü günü, dayanamıyorum.' },
+  nigar:  { ad: 'Saatçi Nigar', s: 4, p: -.75, bos: 'Saat kaç diye sorma. Biliyorum ama sorma.' },
+  yunus:  { ad: 'Çoban Yunus', s: 5, p: -.75, bos: 'Koyunlar iyi. Seni sordular.' },
+  feride: { ad: 'Kâtip Feride', s: 6, p: -.75, bos: 'Seni yazdım. Yarım sayfa tuttu.' },
+  yelda:  { ad: 'Yelda Sarp', s: 1, p: 1.5, bos: 'Dövüşmek istiyorsan çanağa in. Burada kuşlara bakıyorum.' },
+  ruzgar: { ad: 'Rüzgar Tekin', s: 1, p: -1.7, bos: 'Un çuvalı taşıyorum. Topaç çevirmekten zor.' },
+  buse:   { ad: 'Buse Karaca', s: 3, p: 1.5, bos: 'Üç nefes al, sonra konuş.' }
 };
 const S = 'safiye', TO = 'tosun', H = 'hizir', M = 'mira', K = 'kaya', C = 'cagri', A = 'alp', U = 'suskun';
 const GOREV = [

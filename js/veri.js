@@ -62,6 +62,10 @@ const PAD = { // parçanın görünen adı
 };
 const parcaAd = (k, v) => !v ? 'Yok' : PAD[k] && PAD[k][v] || TUR[v].hayvan;
 const ozler = b => [...new Set(K(PARCA).map(k => PO[k + '.' + b.p[k]]).filter(Boolean))];
+// Özelliğin hangi uzvun altında seçildiği. Görünüş özellik vermez: özellik canavarın soyundan gelir, uzvun biçimi ne olursa olsun durur.
+const UZV = { yele:'sirt', yelpaze:'sirt', kabuk:'sirt', kanat:'kanat', zar:'kanat', altikanat:'kanat', boynuz:'boynuz', catal:'boynuz', dis:'dis', kiskac:'kol', tirpan:'kol', halka:'aura', alaz:'aura', kabus:'aura' };
+// Uzuv boyaları
+const RENKLER = ['#f2efe6', '#9aa0a8', '#4a4e57', '#17181c', '#7a4a2a', '#c08a52', '#d8b25c', '#ffd21a', '#ff8a1a', '#ff4a1a', '#c4161c', '#6e0f1a', '#ff5fa2', '#c22a8a', '#8a3cff', '#3d2a7a', '#2a4bd8', '#1c8fe0', '#2fd8ff', '#8fd6e8', '#1fb59a', '#2f9a3c', '#9be02a', '#4c5a24'];
 const OZ = {
   yele:   { ad:'Yele',          ac:'Ruh göstergesi %20 hızlı dolar' },
   yelpaze:{ ad:'Boyun yelesi',  ac:'Yönlendirme %22 güçlenir' },
@@ -92,7 +96,7 @@ const EXS = 3, MUS = 2, TAVAN = 460, tek = L => [...new Set(L)];
 function duzenle(b) { const e = tek([...b.ex, ...(b.exY || [])]), m = tek([...b.mu, ...(b.muY || [])]); const ex = e.filter(k => b.ex.includes(k)).slice(0, EXS), mu = m.filter(k => b.mu.includes(k)).slice(0, MUS); b.ex = ex; b.mu = mu; b.exY = e.filter(k => !ex.includes(k)); b.muY = m.filter(k => !mu.includes(k)); return b; }
 function uyandir(b, tip, k) { const Y = tip + 'Y', n = tip === 'ex' ? EXS : MUS; if (!(b[Y] || []).includes(k)) return null; b[Y] = b[Y].filter(x => x !== k); b[tip].push(k); const cik = b[tip].length > n ? b[tip].shift() : null; if (cik) b[Y].push(cik); return cik; }
 // Dış görünüş kaydı ve kılık: yaratığın gücüne dokunmadan yalnız çizimini değiştirir.
-const kayitG = b => ({ id: b.id, ad: b.ad, no: b.no, nesil: b.nesil, p: { ...b.p }, boy: { ...b.boy }, renk: [...b.renk], oran: b.oran, ton: b.ton, desen: b.desen, mu: tek([...b.mu, ...(b.muY || [])]) });
+const kayitG = b => ({ id: b.id, ad: b.ad, no: b.no, nesil: b.nesil, p: { ...b.p }, boy: { ...b.boy }, renk: [...b.renk], oran: b.oran, ton: b.ton, desen: b.desen, ...(b.rk ? { rk: { ...b.rk } } : null), mu: tek([...b.mu, ...(b.muY || [])]) });
 const gorunus = b => b.kilik ? { ...b.kilik, ex: [], el: b.el } : b.muY && b.muY.length ? { ...b, mu: [...b.mu, ...b.muY] } : b;
 const STAT = ['Güç','Hız','Zırh','Ömür'];
 let sayac = 0;
@@ -128,7 +132,9 @@ function birlestir(a, b, sc = {}, r = Math.random, sans = .22) {
   K(PARCA).forEach(k => { c.p[k] = P[k] === 'yok' && PARCA[k].yok ? null : kay(k).p[k]; const o = kay(k).boy[k] || 1, y = (sc.boy || {})[k]; const n = y || o; if (PARCA[k].boy && n !== 1) c.boy[k] = Math.max(.7, Math.min(1.5, n)); });
   const once = (sc.el || R.el) === 'b' ? [b, a] : [a, b];
   c.el = [...new Set([once[0].el[0], once[1].el[0], once[0].el[1], once[1].el[1]].filter(Boolean))].slice(0, 2);
-  { const h = ozler(c), on = tek([...(sc.ex || []), ...a.ex, ...b.ex, ...h]).filter(k => h.includes(k)); c.ex = on.slice(0, EXS); c.exY = on.slice(EXS); } const go = kay('govde'), ba = kay('bas'), re = c.renk[0] === a.renk[0] ? a : b;
+  // Özellikler iki soydan gelir, seçilen parçalara bakmaz. Seçim yoksa uyanıklar arasından rastgele üçü kalır.
+  { const h = tek([...a.ex, ...b.ex, ...(a.exY || []), ...(b.exY || [])]), u = sc.ex ? sc.ex.filter(k => h.includes(k)) : tek([...a.ex, ...b.ex]).map(k => [r(), k]).sort((x, y) => x[0] - y[0]).map(x => x[1]); c.ex = tek(u).slice(0, EXS); c.exY = h.filter(k => !c.ex.includes(k)); }
+  { const rk = {}; K(PARCA).forEach(k => { const v = sc.rk && k in sc.rk ? sc.rk[k] : (kay(k).rk || {})[k]; if (v && c.p[k]) rk[k] = v; }); if (K(rk).length) c.rk = rk; } const go = kay('govde'), ba = kay('bas'), re = c.renk[0] === a.renk[0] ? a : b;
   c.oran = { ...(go.oran || {}) }; if (ba.oran) c.oran.k = ba.oran.k; c.ton = re.ton; c.desen = kay('deri').desen;
   // En çok 2 mutasyon uyanık kalır, yenisi en eskisinin yerine geçer; toplam 4'ten fazlası unutulur.
   let M = tek([...a.mu, ...b.mu]), U = tek([...(a.muY || []), ...(b.muY || [])]).filter(m => !M.includes(m)), yeni = null;
@@ -185,6 +191,6 @@ function diyarAdimi(d, r = Math.random, haric = -1, hedef = 0) {
   k.b = c; k.g++; y.m++; y.b = yabani(d, r);
   return k;
 }
-g.V = { EXS, MUS, TAVAN, rTavan, duzenle, uyandir, kayitG, gorunus, KAT, tur, turden, PARCA, parcaAd, ozler, secenek, EL, KARMA, TUR, OZ, MU, STAT, RAKIP, top, dogur, birlestir, yeniDiyar, diyarAdimi, yabani, orta, yaz, adla, sec };
+g.V = { EXS, MUS, TAVAN, rTavan, duzenle, uyandir, kayitG, gorunus, KAT, tur, turden, PARCA, parcaAd, ozler, UZV, RENKLER, secenek, EL, KARMA, TUR, OZ, MU, STAT, RAKIP, top, dogur, birlestir, yeniDiyar, diyarAdimi, yabani, orta, yaz, adla, sec };
 if (typeof module !== 'undefined') module.exports = g.V;
 })(typeof window !== 'undefined' ? window : globalThis);
