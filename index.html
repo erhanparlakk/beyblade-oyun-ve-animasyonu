@@ -23,7 +23,7 @@
   </section>
 
   <section id="ana" class="ekran" hidden>
-    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bKay" class="kare" aria-label="Kayıt ve yedekler"></button><button id="bSes" class="kare" aria-label="Sesi aç veya kapat"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
+    <header class="ust"><div><h2 id="aAd"></h2><p id="aAlt"></p></div><div class="ikiKare"><button id="bKay" class="kare" aria-label="Kayıt ve yedekler"></button><button id="bAyar" class="kare" aria-label="Ayarlar"></button><button id="aGeri" class="kare" aria-label="Yola dön">‹</button></div></header>
     <div id="haberSerit" role="status"></div>
     <div class="panel"><nav id="sekme"><button data-s="canavar">Canavarlar</button><button data-s="topac">Topaç</button><button data-s="gorunus">Görünüş</button><button data-s="kitap">Kitap</button><button data-s="diyar">Diyar</button><button data-s="macera">Macera</button></nav><div id="icerik"></div></div>
   </section>
@@ -39,6 +39,7 @@
 
   <section id="savas" class="ekran" hidden>
     <div class="hud"><div class="oy"><img id="hP1" alt=""><b id="hAd1"></b><span class="bar"><i id="sp1"></i></span><span class="bar ince"><i id="kl1"></i></span><span class="puan" id="s1"></span></div><div class="oy sag"><img id="hP2" alt=""><b id="hAd2"></b><span class="bar"><i id="sp2"></i></span><span class="bar ince"><i id="kl2"></i></span><span class="puan" id="s2"></span></div></div>
+    <button id="sAyar" class="kare" aria-label="Oyunu durdur, ayarları aç"></button>
     <div id="mesaj" role="status"></div>
     <div id="kumanda"><div id="joy"><div id="joyt"><div id="joyk"></div></div><span>Sürükle</span></div>
       <div class="dug"><button id="bHuc"><span>Hücum</span></button><button id="bRuh"><span>Ruh</span></button><button id="bSiper"><span>Siper</span></button><button id="bAtil"><span>Atıl</span></button></div><span class="bar enerji"><i id="en"></i></span><small id="hEl"></small></div>
@@ -50,7 +51,7 @@
     <button id="gKart"><b id="gBol"></b><span id="gMet"></span><small id="gUz"></small></button>
     <canvas id="mini" width="116" height="116" role="button" aria-label="Haritayı aç"></canvas>
     <div class="kese"><span><b id="dAkce"></b> akçe</span><span><b id="dToz"></b> toz</span></div>
-    <button id="bMenu">Menü</button><button id="bEt" class="ana" hidden><span></span></button>
+    <button id="dAyar" class="kare" aria-label="Ayarlar"></button><button id="bMenu">Menü</button><button id="bEt" class="ana" hidden><span></span></button>
     <div id="bildir" role="status"></div>
     <div id="kart" hidden></div>
     <div id="dYuk" hidden><h2>Savrun diyarı</h2><p id="dYukS"></p><span class="bar"><i id="dYukB"></i></span></div>
@@ -62,6 +63,7 @@
   <div id="konus" hidden><b id="kAd"></b><p id="kSoz"></p><button id="kDev">Devam</button></div><div id="secim2" hidden></div>
   <div id="kayitP" class="kayP" role="dialog" aria-labelledby="kayB" hidden><header><h2 id="kayB">Kayıt</h2><button id="kayKapa" class="kare" aria-label="Kapat">‹</button></header><div id="kDur" role="status"></div><button id="kSimdi" class="ana">Şimdi kaydet</button><h3>Yedekler</h3><div id="kYed"></div></div>
   <div id="kSor" class="kayP" role="dialog" aria-labelledby="kSorH" hidden><h2 id="kSorH">İki farklı kayıt var</h2><p>Hangisiyle devam edelim? Öteki yedeklerde durur.</p><h3>Bulutta</h3><button id="kSorB"></button><h3>Bu telefonda</h3><button id="kSorT"></button></div>
+  <div id="ayarP" role="dialog" aria-modal="true" aria-labelledby="ayB" hidden><div id="ayArka"></div><div class="ayK"><header><h2 id="ayB">Ayarlar</h2><button id="ayKapa" class="kare" aria-label="Ayarları kapat">‹</button></header><div id="ayIc"></div></div></div>
   <div id="flas"></div>
   <div id="dik"><p>Telefonu dik tut.</p></div>
 </main>
@@ -84,6 +86,7 @@
 <script src="js/macera.js"></script>
 <script src="js/cete.js"></script>
 <script src="js/kayit.js"></script>
+<script src="js/ayar.js"></script>
 <script src="js/ana.js"></script>
 <script>Sinema.yukle().catch(e => console.warn(e.message));</script>
 <script async src="js/foto.js"></script>
