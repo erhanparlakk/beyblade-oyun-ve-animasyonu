@@ -13,6 +13,8 @@ Telefonda oynanan, dikey ekranlı, açık dünyalı bir topaç dövüş oyunu. Y
 - `js/cete.js`: Paslı Taç. Dört ocak, Taç Kalesi, altı üye, konuşmaları, son kadro ve rövanş
 - `js/kiyafet.js`: kıyafet ekranı, takımlar, şehir halkının ve düşmanların giysileri
 - `js/yan.js`: yan görevler. Yedi iş veren, üçer iş, ödülleri
+- `js/gercek.js`: gerçekçilik katmanı. Blender modelleri, PBR haritaları, HDR ışık, örneklenmiş nesneler, iki kademeli yumuşak gölge, zemin kabartması
+- `js/model.js`, `js/isik.js`: `araclar/blender.py` ve `araclar/isik.py` çıktıları
 - `js/yapim.js`: dökümhane. Elle çizilen topaç ve dişli, çarkta yontulan hazne ve topuz, malzeme potası, eritme ocağı, maden damarları
 - `js/ayar.js`: ayarlar ekranı (görüntü kalitesi, kare hızı, kasma önleme, ses)
 - `js/yol.js`: dünya göstergeleri, konuşmalar, görev akışı, demirci, harita
@@ -35,6 +37,8 @@ Denge kuralları:
 - Füzyona giren iki canavarın dış görünüşü envanterde kalır (en çok 400 kayıt). Kılık olarak giyilir ya da füzyonda parça olarak seçilir.
 
 Harita 1152 x 1152 birim. Yolların uçları `js/hikaye.js` içindeki `NOKTA` listesindedir (yedi şehir, beş ocak). Yol dışında 18 saklı sandık var.
+
+Görüntü katmanı testi: `node test/gercek.js KLASÖR dunya|kalite|topac`.
 
 Dökümhane testi: `node test/yapim.js KLASÖR cizim|cark|pota|ocak|denge|maden|sehir`.
 
